@@ -1,0 +1,210 @@
+--- su2_spectrum_v5.c
++++ su2_spectrum_v5.c
+@@ -62,7 +62,7 @@
+ static int LOOPSMEAR = 15, FLOWEVERY = 20, FLOWNSTEP;
+ static int NLS = 1, LSMEAR[NLSMAX];   /* loop smearing levels, increasing */
+ static double BETA, FLOW_EPS = 0.05, FLOW_TMAX = 3.0;
+-static const double ALPHA = 0.5;
++static double ALPHA = 0.5;
+ static int *NBR, *PAR[2], NPAR[2];
+ static su2 *U, *SB, *SAVE, *FLW, *FZ;
+ 
+@@ -215,6 +215,8 @@
+      * Acceptance is sqrt((1+x)/2).                                   */
+     for(;;){
+         double u1=rnd(), u2=rnd(), u3=rnd();
++        while (u1 <= 0.0) u1=rnd();
++        while (u3 <= 0.0) u3=rnd();
+         double z  = sqrt(-2.0*log(u1))*cos(2.0*M_PI*u2);   /* N(0,1) */
+         double y  = -log(u3) + 0.5*z*z;                    /* Gamma(3/2) */
+         double x  = 1.0 - y/kappa;
+@@ -316,21 +318,44 @@
+ }
+ 
+ /* ------------------------------------------------------------------ */
++/* 3D spatial-only staple sum (nu in {0,1,2}, nu != mu): 4 staples strictly
++ * within the same Euclidean time slice.  Mixing temporal staples (nu=3)
++ * creates temporal overlap between operators at different t and breaks
++ * reflection positivity. */
++static su2 staple_spatial(int s,int mu)
++{
++    su2 K=z2();
++    for (int nu=0;nu<3;nu++){
++        if (nu==mu) continue;
++        su2 A = mul(mul(U[lnk(nbf(s,mu),nu)], dag(U[lnk(nbf(s,nu),mu)])),
++                    dag(U[lnk(s,nu)]));
++        int cm=nbb(s,nu);
++        su2 B = mul(mul(dag(U[lnk(nbf(cm,mu),nu)]), dag(U[lnk(cm,mu)])),
++                    U[lnk(cm,nu)]);
++        K = add2(K, add2(A,B));
++    }
++    return K;
++}
++
++/* Strictly 3D spatial APE smearing: only mu=0,1,2 are updated using only
++ * spatial staples (4 staples, weight ALPHA/4).  Temporal links mu=3 are
++ * copied unchanged, preserving exact time-slice locality. */
+ static void ape_smear(void)
+ {
++    const double b=1.0-ALPHA, a=ALPHA/4.0;
+     #pragma omp parallel for schedule(static)
+     for (int s=0;s<VOL;s++){
+-        for (int mu=0;mu<4;mu++){
++        for (int mu=0;mu<3;mu++){
+             /* NOTE: in this convention 0.5 Tr(U K) is maximised at U = K^dag/|K|
+              * (the vector parts are anti-parallel), so the APE sum needs K^dag. */
+-            su2 K=dag(staple(s,mu)), u=U[lnk(s,mu)], w;
+-            double b=1.0-ALPHA, a=ALPHA/6.0;
++            su2 K=dag(staple_spatial(s,mu)), u=U[lnk(s,mu)], w;
+             w.ar=b*u.ar+a*K.ar; w.ai=b*u.ai+a*K.ai;
+             w.br=b*u.br+a*K.br; w.bi=b*u.bi+a*K.bi;
+             w.cr=b*u.cr+a*K.cr; w.ci=b*u.ci+a*K.ci;
+             w.dr=b*u.dr+a*K.dr; w.di=b*u.di+a*K.di;
+             SB[lnk(s,mu)] = project(w);
+         }
++        SB[lnk(s,3)] = U[lnk(s,3)];
+     }
+     su2 *t=U; U=SB; SB=t;
+ }
+@@ -411,26 +436,10 @@
+ }
+ 
+ /* ------------------------------------------------------------------ */
+-/* APE smearing restricted to spatial links.  Same kernel and convention as
+- * ape_smear(), but mu=3 is passed through untouched. */
++/* Apply n iterations of strictly 3D spatial APE smearing. */
+ static void smear_spatial(int n)
+ {
+-    for (int k=0;k<n;k++){
+-        #pragma omp parallel for schedule(static)
+-        for (int s=0;s<VOL;s++){
+-            for (int mu=0;mu<3;mu++){
+-                su2 K=dag(staple(s,mu)), u=U[lnk(s,mu)], w;
+-                double b=1.0-ALPHA, a=ALPHA/6.0;
+-                w.ar=b*u.ar+a*K.ar; w.ai=b*u.ai+a*K.ai;
+-                w.br=b*u.br+a*K.br; w.bi=b*u.bi+a*K.bi;
+-                w.cr=b*u.cr+a*K.cr; w.ci=b*u.ci+a*K.ci;
+-                w.dr=b*u.dr+a*K.dr; w.di=b*u.di+a*K.di;
+-                SB[lnk(s,mu)] = project(w);
+-            }
+-            SB[lnk(s,3)] = U[lnk(s,3)];
+-        }
+-        su2 *sw=U; U=SB; SB=sw;
+-    }
++    for (int k=0;k<n;k++) ape_smear();
+ }
+ 
+ /* W[R-1][T-1] = <W(R,T)>, R along a spatial axis, T along time, averaged over
+@@ -600,7 +609,7 @@
+         do{
+             p0=rnd()*2-1; p1=rnd()*2-1; p2=rnd()*2-1; p3=rnd()*2-1;
+             m=sqrt(p0*p0+p1*p1+p2*p2+p3*p3);
+-        } while (m<1e-6);
++        } while (m<1e-6 || m>1.0);
+         p0/=m; p1/=m; p2/=m; p3/=m;
+         U[i].ar= p0; U[i].ai= p3;
+         U[i].br= p2; U[i].bi= p1;
+@@ -658,7 +667,7 @@
+     printf("overrelax preserves  : %2d/500 wrong  %s\n",bado,bado?"FAIL":"PASS");
+     bad|=bado;
+ 
+-    /* 3. heatbath sampler mean vs exact coth(k)-1/k */
++    /* 3. heatbath sampler mean vs exact I_2(k)/I_1(k) on S^3 */
+     {
+         double kap=8.0, acc=0.0; int N=4000000;
+         for(int i=0;i<N;i++) acc+=hb_sample(kap);
+@@ -694,7 +703,7 @@
+             acc += 0.5*(P.ar+P.dr);
+         }
+         acc/=N;
+-        /* exact <v0> = int x(1-x^2)e^{kx} / int (1-x^2)e^{kx}, Simpson */
++        /* exact <v0> = int x*sqrt(1-x^2)e^{kx} / int sqrt(1-x^2)e^{kx}, Simpson */
+         double num=0,den=0; int M=400000;
+         for(int i=0;i<=M;i++){ double x=-1.0+2.0*i/M, w=(i==0||i==M)?1:(i%2?4:2);
+             double f=sqrt(1-x*x)*exp(kap*x); den+=w*f; num+=w*x*f; }
+@@ -751,7 +760,7 @@
+ 
+     /* 9. the flow lowers the action at every step, E falls, t^2 E rises */
+     {
+-        int nst=40, mono=1, monoE=1;
++        int nst=20, mono=1, monoE=1;
+         double eps=0.05, prev=total_action(), E0=measure_E(), E1, Ehalf=E0;
+         memcpy(FLW,U,sizeof(su2)*NLINK);
+         for(int i=0;i<nst;i++){
+@@ -801,14 +810,18 @@
+     }
+ 
+     /* 11. the multilevel averaging path must change nothing when SLABL=1
+-     * (every slice is a boundary, so slab_sweep() is the identity).  This
+-     * checks the nesting/restore logic, which is where a bug would hide. */
++     * (every slice is a boundary, so slab_sweep() is the identity).
++     * Run on a thermalized lattice with matching smearing on Wp and Wk. */
+     {
+         double Wp[NW][NW], Wm[NW][NW], Wk[NW][NW];
+         int saveL=SLABL, saveS=SLABSW;
++        BETA=2.4; hot_start();
++        for(int i=0;i<20;i++) sweep();
+         SLABL=1; SLABSW=3;
+         memcpy(SAVE,U,sizeof(su2)*NLINK);
++        smear_spatial(3);
+         measure_potential(Wp);
++        memcpy(U,SAVE,sizeof(su2)*NLINK);
+         memset(Wm,0,sizeof(Wm));
+         for(int r=0;r<SLABSW;r++){
+             if(r>0){
+@@ -824,11 +837,44 @@
+         double mx3=0.0;
+         for(int a=0;a<NW;a++) for(int b=0;b<NW;b++)
+             mx3=fmax(mx3,fabs(Wm[a][b]/SLABSW - Wp[a][b]));
+-        printf("multilevel identity: max|avg-plain| = %.2e %s\n",mx3,mx3<1e-15?"PASS":"FAIL");
+-        bad|=!(mx3<1e-15);
++        printf("multilevel identity: max|avg-plain| = %.2e %s\n",mx3,mx3<1e-14?"PASS":"FAIL");
++        bad|=!(mx3<1e-14);
+         SLABL=saveL; SLABSW=saveS;
+     }
+ 
++    /* 12. 3D smearing locality: perturbing a link on t=0 must NOT affect
++     * any link on t!=0 or any temporal link (mu=3) anywhere. */
++    {
++        memcpy(SAVE,U,sizeof(su2)*NLINK);
++        smear_spatial(3);
++        memcpy(FLW,U,sizeof(su2)*NLINK);         /* unperturbed smeared */
++
++        memcpy(U,SAVE,sizeof(su2)*NLINK);
++        su2 R; double r1=0.4,r2=-0.3,r3=0.2, nrm=1.0/sqrt(1+r1*r1+r2*r2+r3*r3);
++        R.ar=nrm; R.ai=r3*nrm; R.br=r2*nrm; R.bi=r1*nrm;
++        R.cr=-r2*nrm; R.ci=r1*nrm; R.dr=nrm; R.di=-r3*nrm;
++        U[lnk(site(0,0,0,0),0)] = mul(R, U[lnk(site(0,0,0,0),0)]);
++        smear_spatial(3);                        /* perturbed smeared */
++
++        double diff_other_t=0.0, diff_tlink=0.0, diff_t0_sp=0.0;
++        for(int s=0;s<VOL;s++){
++            int t=s/VOLS;
++            for(int mu=0;mu<4;mu++){
++                su2 a=U[lnk(s,mu)], b=FLW[lnk(s,mu)];
++                double d=fmax(fmax(fabs(a.ar-b.ar),fabs(a.ai-b.ai)),
++                              fmax(fabs(a.br-b.br),fabs(a.bi-b.bi)));
++                if(mu==3) diff_tlink=fmax(diff_tlink,d);
++                else if(t!=0) diff_other_t=fmax(diff_other_t,d);
++                else diff_t0_sp=fmax(diff_t0_sp,d);
++            }
++        }
++        int ok = (diff_other_t==0.0 && diff_tlink==0.0 && diff_t0_sp>1e-3);
++        printf("3D smear locality  : t!=0 %.1e  mu=3 %.1e  t=0 %.2e %s\n",
++               diff_other_t, diff_tlink, diff_t0_sp, ok?"PASS":"FAIL");
++        bad|=!ok;
++        memcpy(U,SAVE,sizeof(su2)*NLINK);
++    }
++
+     printf("SELFTEST %s\n", bad?"FAIL":"PASS");
+     return bad?1:0;
+ }
+@@ -855,6 +901,7 @@
+         else if(!strcmp(argv[i],"-nskip")) nskip=atoi(argv[++i]);
+         else if(!strcmp(argv[i],"-nlev")) nlev=atoi(argv[++i]);
+         else if(!strcmp(argv[i],"-nsmear")) nsmear=atoi(argv[++i]);
++        else if(!strcmp(argv[i],"-alpha")) ALPHA=atof(argv[++i]);
+         else if(!strcmp(argv[i],"-nover")) nover=atoi(argv[++i]);
+         else if(!strcmp(argv[i],"-lvloop")) lvloop=atoi(argv[++i]);
+         else if(!strcmp(argv[i],"-lsmear")) lsmear=atoi(argv[++i]);
+

@@ -1,0 +1,37 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.65in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{calc}
+\usepackage{longtable}
+
+% Compatibility shims for pandoc without booktabs/xcolor/hyperref
+\newcommand{\toprule}{\hline\hline}
+\newcommand{\midrule}{\hline}
+\newcommand{\bottomrule}{\hline\hline}
+\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\href}[2]{#2}
+\providecommand{\hypertarget}[2]{#2}
+\providecommand{\hyperlink}[2]{#2}
+\providecommand{\texorpdfstring}[2]{#1}
+\setkeys{Gin}{width=\linewidth,height=0.45\textheight,keepaspectratio}
+
+% Clean compact table spacing so wide tables fit comfortably
+\setcounter{secnumdepth}{0}
+\AddToHook{env/longtable/begin}{\scriptsize\setlength{\tabcolsep}{3.0pt}\renewcommand{\arraystretch}{1.25}}
+\setlength{\parskip}{3.5pt}
+\setlength{\parindent}{0pt}
+
+\title{$title$}
+\author{$author$}
+\date{$date$}
+
+\begin{document}
+\maketitle
+
+$body$
+
+\end{document}
