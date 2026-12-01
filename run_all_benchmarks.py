@@ -68,6 +68,7 @@ def run_script_suite() -> List[Tuple[str, bool, float, str]]:
         "bcc/bcc_f1_base_deficit.py",
         "bcc/bcc_diquark_spin_splitting.py",
         "bcc/bcc_j32_correction.py",
+        "bcc/bcc_derive_w_base.py",
         "gr/bcc_congestion_queueing.py",
     ]
     # Target H is a heavy verification run (exact solve + full-grid residual +
