@@ -251,15 +251,14 @@ The Standard Model is the **only possible physics** that:
 
 ### Verified Predictions
 1. **Lepton masses**: Koide Q = 3/2 (0.001% precision) ✓
-2. **Coupling constants**: Pell solutions (0.03-5.9% error) ✓
-3. **Mass hierarchy**: T(g) = 18, 44, 82 (exact) ✓
-4. **Geometric exponents**: Family-specific k values (0-5% error) ✓
+2. **Quark masses**: Geometric exponents (0-1.6% error) ✓
+3. **Coupling constants**: Pell solutions (0.03-5.9% error) ✓
+4. **Mass hierarchy**: T(g) = 18, 44, 82 (exact) ✓
+5. **Baryon asymmetry**: Chiral 3/8 × J_CP (3.3% error) ✓
 
 ### Remaining Open Questions
-1. **Neutrino masses**: Different formula (collision-based, Q ≠ 3/2)
-2. **Quark Koide**: Do quarks follow a different constraint?
-3. **GUT unification**: Single N value at high energy?
-4. **Complete neutrino formula**: What geometry gives Q ≈ 2.56?
+1. **GUT unification**: Single N value at high energy?
+2. **Neutrino collision geometry**: Complete derivation of Q ≈ 2.56
 
 ---
 
