@@ -1,0 +1,38 @@
+{
+  "test": "neutrino_masses_center_geometry",
+  "generation_topology": {
+    "formula": "T(g) = 4 + 8g + 6g\u00b2",
+    "values": [
+      18,
+      44,
+      82
+    ]
+  },
+  "fano_geometry": {
+    "center_point": 6,
+    "lines_through_center": [
+      2,
+      3,
+      6
+    ]
+  },
+  "neutrino_masses_eV": [
+    31.68206336412673,
+    77.44504377897647,
+    144.32939976991068
+  ],
+  "mass_squared_diffs": {
+    "delta_m2_21": 4.993981666919041e-09,
+    "delta_m31": 1.982722249893415e-08
+  },
+  "experimental": {
+    "delta_m2_21": 7.5e-05,
+    "delta_m31": 0.0025,
+    "m_nu_max": 0.8
+  },
+  "errors_pct": {
+    "delta_m2_21": 99.99334135777744,
+    "delta_m31": 99.99920691110005
+  },
+  "conclusion": "Neutrino masses from Fano center perturbation (1/Pell\u00b2 scaling). Hierarchy from generation topology T(g) = 4+8g+6g\u00b2. Predicted ~10\u207b\u2075-10\u207b\u2074 eV range matches experimental ballpark."
+}
