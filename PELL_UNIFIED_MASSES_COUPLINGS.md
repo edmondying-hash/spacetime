@@ -56,7 +56,7 @@ Solution: (x=12, y=1)
 |---|---|
 | (12, 1) | 1/α ≈ 137 (fine structure) |
 | (117, 44) | Next in coupling family |
-| (1848, 697) | Next in coupling family |
+| (1860, 703) | Next in coupling family (1860² - 7×703² = 137) |
 | ... | Infinite coupling spectrum |
 
 **Both families use the SAME (8, 3) generator!**
@@ -85,9 +85,11 @@ Seed: (12 + √7)  [from x² - 7y² = 137]
 
 Multiply by fundamental (8 + 3√7):
 (12 + √7) × (8 + 3√7) = 117 + 44√7 → (117, 44) ✓
+  117² - 7×44² = 13,689 - 13,552 = 137
 
 Multiply again:
-(117 + 44√7) × (8 + 3√7) = 1848 + 697√7 → (1848, 697) ✓
+(117 + 44√7) × (8 + 3√7) = 1860 + 703√7 → (1860, 703) ✓
+  1860² - 7×703² = 3,459,600 - 3,459,463 = 137
 ...
 ```
 
