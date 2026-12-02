@@ -14,6 +14,6 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install dependencies
-        run: pip install numpy matplotlib
-      - name: Run all 26 scripts and 11 preregistered assertions
+        run: python3 -m pip install numpy matplotlib scipy
+      - name: Run all 37 scripts and 17 preregistered assertions
         run: python3 run_all_benchmarks.py
