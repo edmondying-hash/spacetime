@@ -46,6 +46,8 @@ python3 bcc/bcc_pell7_connection_test.py
 ### 2.1 Neutrino Masses
 - **Source:** Center point geometry (Fano plane)
 - **Method:** Distance from center to lines + Pell solutions
+- **Current prediction:** ~30-140 eV (needs 1000× suppression for active neutrinos)
+- **Interest:** Could be sterile neutrino / dark matter candidates
 - **Target:** Δm²_21 ≈ 7.5×10⁻⁵ eV², Δm²_31 ≈ 2.5×10⁻³ eV²
 
 ### 2.2 CKM Mixing Angles
