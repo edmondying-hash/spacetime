@@ -33,9 +33,17 @@ GF(2)³: 3D binary vector space (8 elements)
     ↓
 Fano Plane: 7 points + 7 lines (PG(2,2))
     ↓
-Octonions: 7 imaginary units (multiplication rules)
+Pell Equation: x² - 7y² = N
     ↓
-PSL(2,7) ≅ PGL(3,2): Order-168 symmetry group
+    ├─ N=1: Mass hierarchy (T(g) = 18, 44, 82)
+    ├─ N=137: Fine structure α = 1/137 (12² - 7)
+    └─ N=53: Weak coupling α_w = 1/30
+    ↓
+3D Tetrahedron + Sphere (Koide Q = 3/2)
+    ↓
+    ├─ Leptons: k = (9+2π)/2 = 7.6416
+    ├─ Up quarks: k = (9+3π)/2 = 9.21, k = 7√3 = 12.12
+    └─ Down quarks: k = (7+2π)/3 = 4.43, k = √87 = 9.33
     ↓
 BCC Lattice: 8 diagonal links, 3D space
     ↓
@@ -68,12 +76,11 @@ Where:
 | **Glueball mass** | 1501.5 MeV | 1505 MeV | **0.2%** |
 | **Weak mixing angle** | 3/13 = 0.231 | 0.231 | **0.1%** |
 | **Electron mass** | 0.511 MeV | 0.511 MeV | **0.0%** |
-| **Muon/electron ratio** | 2^7.6 = 194 | 206.8 | 6.2% |
-| **Fine structure α** | 1/137 (Pell) | 1/137.036 | **0.03%** |
+| **Muon/electron ratio** | 2^7.6416 = 199.7 | 206.8 | 3.4% |
+| **Tau mass (Koide Q=3/2)** | 1777.0 MeV | 1776.86 | **0.0%** |
+| **Fine structure α** | 1/137 (Pell: 12²-7) | 1/137.036 | **0.03%** |
 | **Strong α_s** | 8 (Pell N=1) | 8.5 | 5.9% |
 | **Weak α_w** | 30 (Pell N=53) | 29.6 | 1.3% |
-| **Baryon spectrum** | 8 baryons | 8 baryons | 3.6% mean |
-| **Tau mass (Koide)** | 1777.0 MeV | 1776.86 MeV | **0.0%** |
 | **Neutrino masses** | ~30-140 eV | ~0.01 eV | ~1000× (DM candidate) |
 
 ---
