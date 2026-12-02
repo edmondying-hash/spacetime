@@ -1,0 +1,15 @@
+{
+  "test": "fano_plane_particle_classification",
+  "fano_points": 7,
+  "fano_lines": 7,
+  "derived_flavors": 6,
+  "quark_mapping": {
+    "u": 1,
+    "d": 2,
+    "c": 3,
+    "s": 4,
+    "t": 5,
+    "b": 6
+  },
+  "conclusion": "Fano plane (7 points) \u2192 6 quark flavors (7-1=6). Baryons = Fano lines (3 quarks per line). 3 generations from 3 lines through each point. PSL(2,7) \u2245 PSL(3,2) unifies SU(2)/SU(3)."
+}
