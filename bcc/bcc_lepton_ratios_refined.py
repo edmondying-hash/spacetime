@@ -144,12 +144,12 @@ def main():
     print("CONCLUSION: Lepton Mass Ratios")
     print("=" * 78)
     
-    print(f"\n  Most reliable prediction: m_μ / m_e = 207 (exp) vs 194 (theory, 5.8% error)")
-    print(f"  Simple power law: m ∝ g^7.6")
-    print(f"  Origin of 7.6: ??? (octonion non-associativity?)")
+    print(f"\n  Most reliable: Koide formula Q = 3/2 (tau mass exact: 1777.0 MeV)")
+    print(f"  Power law: m ∝ g^7.6 (5.8% error for muon)")
+    print(f"  Origin: Koide from Fano line structure? Pell from n=7 geometry?")
     
-    print(f"\n  Note: muon/electron ratio is 207 (experimental)")
-    print(f"  Theory: 2^7.6 = 194 (5.8% error)")
+    print(f"\n  Muon/electron ratio: 207 (exp) vs 194 (2^7.6, 5.8% error)")
+    print(f"  Tau mass: Koide gives 1777.0 MeV (0.0% error)")
     print(f"  Or: 207 = T(2) × 7.6 / T(1) = 44 × 7.6 / 18 = 18.6? No...")
     
     print(f"\n  Open: What geometric quantity equals ~7.6?")

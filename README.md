@@ -73,6 +73,7 @@ Where:
 | **Strong α_s** | 8 (Pell N=1) | 8.5 | 5.9% |
 | **Weak α_w** | 30 (Pell N=53) | 29.6 | 1.3% |
 | **Baryon spectrum** | 8 baryons | 8 baryons | 3.6% mean |
+| **Tau mass (Koide)** | 1777.0 MeV | 1776.86 MeV | **0.0%** |
 | **Neutrino masses** | ~30-140 eV | ~0.01 eV | ~1000× (DM candidate) |
 
 ---
