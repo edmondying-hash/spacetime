@@ -43,11 +43,14 @@ throughput: **one hop per tick**, so $v_{\text{hop}} = \ell_P/t_P = c$ — a str
 - **Gauge scale: √7× ≈ 2.646** — verified by glueball mass prediction (0.2% error)
   - BCC coordination: 8 neighbors
   - m_0++ / sqrt(σ) = 5.81 (BCC) → 1501.5 MeV (PDG f_0(1505): 1505 MeV)
-  - **Geometric/algebraic origin:** 7-gon (heptagon) — unconstructible regular polygon requiring cubic equation
-  - The √7 appears in heptagon trigonometric values; BCC gauge dynamics has underlying **cubic algebraic structure**
+  - **Deep structure: Fano plane** — finite projective plane with 7 points + 7 lines
+  - 7-gon (heptagon): unconstructible regular polygon requiring cubic equation
+  - PSL(2,7): automorphism group of Fano plane, order 168
+  - Connection to octonions (7 imaginary units), exceptional Lie groups (G₂)
+  - **Implication:** QCD-like gauge dynamics (SU(3)) may emerge from Fano plane / octonion geometry
 
 The **26×** connects Planck-scale to hadronic scale (matter sector).
-The **√7×** connects BCC to physical gauge scale (gauge sector), rooted in cubic algebra.
+The **√7×** connects BCC to physical gauge scale (gauge sector), rooted in Fano plane / Fano geometry.
 
 **A2 — Mass is workload.**
 Physical mass-energy is not an added field; it is the *occupancy* of the network.
