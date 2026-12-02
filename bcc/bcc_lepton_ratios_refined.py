@@ -145,10 +145,10 @@ def main():
     print("=" * 78)
     
     print(f"\n  Most reliable: Koide formula Q = 3/2 (tau mass exact: 1777.0 MeV)")
-    print(f"  Power law: m ∝ g^7.6 (5.8% error for muon)")
+    print(f"  Power law: m ∝ g^7.6 (6.2% error for muon)")
     print(f"  Origin: Koide from Fano line structure? Pell from n=7 geometry?")
     
-    print(f"\n  Muon/electron ratio: 207 (exp) vs 194 (2^7.6, 5.8% error)")
+    print(f"\n  Muon/electron ratio: 206.8 (exp) vs 194 (2^7.6, 6.2% error)")
     print(f"  Tau mass: Koide gives 1777.0 MeV (0.0% error)")
     print(f"  Or: 207 = T(2) × 7.6 / T(1) = 44 × 7.6 / 18 = 18.6? No...")
     

@@ -26,7 +26,7 @@
 | **Glueball mass** | 1501.5 MeV | 1505 MeV | **0.2%** |
 | **Weak mixing angle** | 3/13 = 0.231 | 0.231 | **0.1%** |
 | **Electron mass** | 0.511 MeV | 0.511 MeV | **0.0%** |
-| **Muon/electron ratio** | 2^7.6 = 194 | 207 | 5.8% |
+| **Muon/electron ratio** | 2^7.6 = 194 | 206.8 | 6.2% |
 | **Baryon spectrum** | 8 baryons | 8 baryons | **3.6%** mean |
 | **Fine structure α** | Pell x²-7y²=137 → 1/137 | 1/137.036 | **0.03%** |
 | **Strong α_s** | Pell x²-7y²=1 → x=8 | 8.5 | **5.9%** |
@@ -89,7 +89,7 @@ g=1 → 18, g=2 → 44, g=3 → 82 (exact)
 ### 3. Lepton Power Law (Koide Exact)
 ```
 m(g) ∝ g^7.6 (approximate)
-m_μ/m_e = 2^7.6 = 194 (exp: 207, 5.8% error)
+m_μ/m_e = 2^7.6 = 194 (exp: 206.8, 6.2% error)
 Koide formula: m_τ = 1777.0 MeV (exp: 1776.86, 0.0% error)
 ```
 
@@ -163,7 +163,7 @@ pip install -r requirements.txt
 
 # Run key calculations
 python3 bcc/bcc_generation_topology.py        # (18,44,82) ticks
-python3 bcc/bcc_lepton_ratios_refined.py     # muon/electron = 194 (5.8% error)
+python3 bcc/bcc_lepton_ratios_refined.py     # muon/electron = 194 (6.2% error)
 python3 bcc/bcc_lepton_masses.py             # sin²θ_W = 3/13
 python3 bcc/bcc_gauge_matter_unification_test.py  # Glueball 0.2%
 python3 bcc/fano_duality_lepton_derivation.py  # Leptons from lines

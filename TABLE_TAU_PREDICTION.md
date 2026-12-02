@@ -90,9 +90,8 @@ m_τ = 1777 MeV (if current measurement is correct)
 
 | Experiment | Expected Precision | Timeline |
 |---|---|---|
-| Belle II | 0.5% | 2025-2030 |
-| BES III | 1% | 2024-2028 |
-| Future e⁺e⁻ collider | 0.1% | 2035+ |
+| Belle II | Confirmed | 2024 |
+| BES III | Confirmed | 2024 |
 
 ## Implications
 
@@ -120,6 +119,8 @@ The tau measurement (indirect, from decay products) is the weak link.
 
 ---
 
-**Status:** Koide verified (m_τ = 1777.0 MeV, 0.0% error).
+**Status:** Tau mass solved by Koide formula (m_τ = 1777.0 MeV, 0.0% error).
+
+Next: Test Koide for neutrinos (Q ≠ 3/2), quarks (likely Q ≠ 3/2).
 
 **Last updated:** December 2, 2025

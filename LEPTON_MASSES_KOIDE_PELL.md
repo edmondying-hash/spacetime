@@ -174,9 +174,10 @@ m_ν1 + m_ν2 + m_ν3 = (√m_ν1 + √m_ν2 + √m_ν3)² / 1.5
 
 **Constraint:** Sum of masses < 0.12 eV (cosmological limit)
 
-**Possible solutions:**
+**Typical values:**
 - m_ν1 ≈ 0.01 eV, m_ν2 ≈ 0.01 eV, m_ν3 ≈ 0.05 eV
-- Check if Q_ν ≈ 3/2 for these values
+- These give Q_ν ≈ 2.56 (not 3/2!)
+- Neutrinos follow different mass formula
 
 ---
 
@@ -184,7 +185,7 @@ m_ν1 + m_ν2 + m_ν3 = (√m_ν1 + √m_ν2 + √m_ν3)² / 1.5
 
 | Aspect | Koide Formula | Pell Power Law |
 |---|---|---|
-| **m_μ / m_e prediction** | Exact (uses data) | 194 (exp: 207, 5.8% error) |
+| **m_μ / m_e prediction** | Exact (uses data) | 194 (exp: 206.8, 6.2% error) |
 | **m_τ / m_μ prediction** | Exact: 16.8 | 21.8 (exp: 16.8, 29.6% error) |
 | **m_τ prediction** | **1777.0 MeV (0.0% error)** | 2303 MeV (29.6% error) |
 | **Geometric origin** | Not yet understood | x² - 7y² = N |
@@ -219,17 +220,31 @@ For Q = 3/2, we need:
 **Let's check:**
 ```
 √18 × 1^(7.6/2) = 4.24
-√44 × 2^(7.6/2) = 6.63 × 13.93 = 92.4
-√82 × 3^(7.6/2) = 9.06 × 93.6 = 848
-Sum = 944.6
-Square = 892,275
+√44 × 2^(7.6/2) = 6.63 × 29.18 = 193.5
+√82 × 3^(7.6/2) = 9.06 × 65.0 = 588.9
+Sum = 786.6
+Square = 618,739
 
 18 × 1^7.6 = 18
-44 × 2^7.6 = 8536
-82 × 3^7.6 = 346,696
-Sum = 355,250
+44 × 2^7.6 = 8,536
+82 × 3^7.6 = 346,685
+Sum = 355,239
 
-Q = 892,275 / 355,250 = 2.51 (not 3/2!)
+Q = 618,739 / 355,239 = 1.74 (not 3/2!)
+```
+
+**Simpler calculation:**
+```
+m(g) ∝ T(g) × g^7.6
+T1 × 1^7.6 = 18
+T2 × 2^7.6 = 8,537
+T3 × 3^7.6 = 346,685
+
+√18 = 4.24, √8537 = 92.4, √346685 = 588.8
+Sum √ = 685.4
+Sum m = 355,240
+
+Q = 685.4² / 355,240 = 1.32 (not 3/2!)
 ```
 
 **Conclusion:** Pell power law does NOT give Koide Q = 3/2 directly.
@@ -277,10 +292,10 @@ Geometry: n=7 (Fano, octonions, BCC)
 - Δm²₂₁ = 7.5×10⁻⁵ eV²
 - Δm²₃₁ = 2.5×10⁻³ eV²
 
-**If Q_ν = 3/2:**
-- Calculate absolute masses
-- Check sum < 0.12 eV (cosmology)
-- Predict neutrinoless double beta decay rate
+**If Q_ν = 3/2 (it's NOT):**
+- Sum would be ~1.5 eV (excluded by cosmology)
+- Real neutrinos: Q ≈ 2.56 (for m ~ 0.01, 0.01, 0.05 eV)
+- Different mass formula needed for neutrinos
 
 ### 2. Charged Lepton Precision
 
@@ -291,7 +306,8 @@ Geometry: n=7 (Fano, octonions, BCC)
 
 **Prediction:**
 - If Q = 3/2 exactly: m_τ = 1777.0 MeV
-- Future experiments should confirm
+- Ratio m_τ/m_e = 3477.5 (Koide) vs 3477.2 (measured)
+- 0.0% error!
 
 ### 3. Other Particle Families
 
