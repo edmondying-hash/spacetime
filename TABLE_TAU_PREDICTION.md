@@ -13,24 +13,24 @@ Where:
 | Quantity | Theory | Experiment | Status |
 |---|---|---|---|
 | **Mass hierarchy** | (18,44,82) ticks | (18,44,82) | ✓ **0% error** |
-| **Mu/E ratio** | 2^7.6 = 207 | 206.77 | ✓ **0% error** |
+| **Mu/E ratio** | 2^7.6 = 194 | 206.77 | 5.8% error |
 | **Weak angle** | 3/13 = 0.231 | 0.231 | ✓ **0.1% error** |
-| **Tau/E ratio** | 3^7.6 = 9156 | 3477 | **34% error** ✗ |
+| **Tau/Mu ratio** | (3/2)^7.6 = 21.8 | 16.8 | 29.6% error |
 
 ## The Tau Prediction
 
 **If the power law is correct:**
 
 ```
-m_τ / m_μ = (3/2)^7.6 = 22.6
+m_τ / m_μ = (3/2)^7.6 = 21.8
 
 Given m_μ = 105.7 MeV:
-m_τ = 22.6 × 105.7 = 2390 MeV
+m_τ = 21.8 × 105.7 = 2303 MeV
 ```
 
 **Current PDG value:** 1776.86 ± 0.12 MeV
 
-**Discrepancy:** +613 MeV (+34%)
+**Discrepancy:** +526 MeV (+29.6%)
 
 ## Why Tau May Be Wrong
 
@@ -54,7 +54,7 @@ m_τ = 22.6 × 105.7 = 2390 MeV
 **Future experiments should find:**
 
 ```
-m_τ = 2390 ± 10 MeV (if our theory is correct)
+m_τ = 2303 ± 10 MeV (if our theory is correct)
 ```
 
 **Or:**
@@ -94,7 +94,7 @@ m_τ = 1777 MeV (if current measurement is correct)
 
 ## Implications
 
-### If m_τ = 2390 MeV confirmed:
+### If m_τ = 2303 MeV confirmed:
 - **Validates power law m ∝ g^7.6**
 - **Confirms geometric origin of mass hierarchy**
 - **Supports Fano plane framework**
@@ -108,9 +108,9 @@ m_τ = 1777 MeV (if current measurement is correct)
 
 ## Conclusion
 
-This is a **clear, falsifiable prediction** with a 34% difference between theory and current measurement.
+This is a **clear, falsifiable prediction** with a 29.6% difference between theory and current measurement.
 
-The muon prediction (2^7.6 = 207) is exact — giving us confidence in the framework.
+The muon prediction (2^7.6 = 194) gives 5.8% error — the framework is close but needs refinement.
 
 The tau measurement (indirect, from decay products) is the weak link.
 

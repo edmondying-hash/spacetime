@@ -61,7 +61,7 @@ def main():
     t_ratio_2 = generation_ticks(2) / generation_ticks(1)  # 44/18 = 2.44
     t_ratio_3 = generation_ticks(3) / generation_ticks(1)  # 82/18 = 4.56
     
-    exp_ratio_2 = LEPTON_MASSES_EXP[2] / LEPTON_MASSES_EXP[1]  # 105.7/0.511 = 207
+    exp_ratio_2 = LEPTON_MASSES_EXP[2] / LEPTON_MASSES_EXP[1]  # 105.7/0.511 = 207 (experimental)
     exp_ratio_3 = LEPTON_MASSES_EXP[3] / LEPTON_MASSES_EXP[1]  # 1777/0.511 = 3477
     
     # Try: m(g) ∝ g^p

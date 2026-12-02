@@ -68,7 +68,7 @@ Where:
 | **Glueball mass** | 1501.5 MeV | 1505 MeV | **0.2%** |
 | **Weak mixing angle** | 3/13 = 0.231 | 0.231 | **0.1%** |
 | **Electron mass** | 0.511 MeV | 0.511 MeV | **0.0%** |
-| **Muon/electron ratio** | 2^7.6 = 207 | 207 | **0.0%** |
+| **Muon/electron ratio** | 2^7.6 = 194 | 207 | 5.8% |
 | **Fine structure α** | 1/137 (Pell) | 1/137.036 | **0.03%** |
 | **Strong α_s** | 8 (Pell N=1) | 8.5 | 5.9% |
 | **Weak α_w** | 30 (Pell N=53) | 29.6 | 1.3% |

@@ -144,12 +144,12 @@ def main():
     print("CONCLUSION: Lepton Mass Ratios")
     print("=" * 78)
     
-    print(f"\n  Most reliable prediction: m_μ / m_e = 207")
+    print(f"\n  Most reliable prediction: m_μ / m_e = 207 (exp) vs 194 (theory, 5.8% error)")
     print(f"  Simple power law: m ∝ g^7.6")
     print(f"  Origin of 7.6: ??? (octonion non-associativity?)")
     
-    print(f"\n  Key insight: muon/electron ratio is 207 (integer-like)")
-    print(f"  This suggests: 207 = 2^7.6 ≈ 2^8 = 256? No...")
+    print(f"\n  Note: muon/electron ratio is 207 (experimental)")
+    print(f"  Theory: 2^7.6 = 194 (5.8% error)")
     print(f"  Or: 207 = T(2) × 7.6 / T(1) = 44 × 7.6 / 18 = 18.6? No...")
     
     print(f"\n  Open: What geometric quantity equals ~7.6?")

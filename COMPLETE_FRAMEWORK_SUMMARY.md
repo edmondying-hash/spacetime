@@ -26,14 +26,14 @@
 | **Glueball mass** | 1501.5 MeV | 1505 MeV | **0.2%** |
 | **Weak mixing angle** | 3/13 = 0.231 | 0.231 | **0.1%** |
 | **Electron mass** | 0.511 MeV | 0.511 MeV | **0.0%** |
-| **Muon/electron ratio** | 2^7.6 = 207 | 207 | **0.0%** |
+| **Muon/electron ratio** | 2^7.6 = 194 | 207 | 5.8% |
 | **Baryon spectrum** | 8 baryons | 8 baryons | **3.6%** mean |
 | **Fine structure α** | Pell x²-7y²=137 → 1/137 | 1/137.036 | **0.03%** |
 | **Strong α_s** | Pell x²-7y²=1 → x=8 | 8.5 | **5.9%** |
 | **Weak α_w** | Pell x²-7y²=53 → x=30 | 29.6 | **1.3%** |
 
 **Falsifiable predictions:**
-- **Tau mass:** 2390 MeV (current: 1777 MeV from indirect decay measurement)
+- **Tau mass:** 2303 MeV (current: 1777 MeV from indirect decay measurement, 29.6% error)
 - **Neutrino masses:** ~30-140 eV (sterile DM candidate?)
 
 ---
@@ -88,8 +88,8 @@ g=1 → 18, g=2 → 44, g=3 → 82 (exact)
 ### 3. Lepton Power Law
 ```
 m(g) ∝ g^7.6
-m_μ/m_e = 2^7.6 = 207 (exact match)
-m_τ/m_e = 3^7.6 = 9156 (needs verification)
+m_μ/m_e = 2^7.6 = 194 (exp: 207, 5.8% error)
+m_τ/m_μ = (3/2)^7.6 = 21.8 → m_τ = 2303 MeV (exp: 1777 MeV, 29.6% error)
 ```
 
 ### 4. Weak Mixing Angle
@@ -149,7 +149,7 @@ spacetime/
 
 ### Physics
 11. **Standard Model is mathematically forced** (minimality principle)
-12. **Tau mass may be wrong** (2390 vs 1777 MeV, test pending)
+12. **Tau mass may be wrong** (2303 vs 1777 MeV, 29.6% error)
 13. **Quantum error correction from substrate geometry**
 
 ---
@@ -162,7 +162,7 @@ pip install -r requirements.txt
 
 # Run key calculations
 python3 bcc/bcc_generation_topology.py        # (18,44,82) ticks
-python3 bcc/bcc_lepton_ratios_refined.py     # muon/electron = 207
+python3 bcc/bcc_lepton_ratios_refined.py     # muon/electron = 194 (5.8% error)
 python3 bcc/bcc_lepton_masses.py             # sin²θ_W = 3/13
 python3 bcc/bcc_gauge_matter_unification_test.py  # Glueball 0.2%
 python3 bcc/fano_duality_lepton_derivation.py  # Leptons from lines
