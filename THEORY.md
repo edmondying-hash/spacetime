@@ -34,14 +34,20 @@ The octahedral symmetry group (O_h, 48 elements) is fundamental; 48 = 8 × 6 (fa
 Every node has fixed capacity $C = 100$ ticks/cycle (`max_node_ticks`) and every link has fixed  
 throughput: **one hop per tick**, so $v_{\text{hop}} = \ell_P/t_P = c$ — a strict round-trip ceiling.
 
-**Derived coarse-graining (Dec 2025):** 1 effective "link" = 26 Planck ticks.  
-This 26× factor appears everywhere:
-- BCC octahedral: 8 faces + 6 vertices + 12 edges = 26
-- BCC 3-shell neighbors: 8 + 6 + 12 = 26
-- F1 baryon: W_BASE = 17, +8, +1 ≈ 26
-- String/baryon ratio: 1062/198 ≈ 5.36, and 198/7.494 ≈ 26.4
+**Derived coarse-graining (Dec 2025):** Two distinct renormalization scales from BCC substrate:
+- **Matter scale: 26×** — 1 effective "link" = 26 Planck ticks
+  - BCC octahedral: 8 faces + 6 vertices + 12 edges = 26
+  - BCC 3-shell neighbors: 8 + 6 + 12 = 26
+  - F1 baryon: W_BASE = 17, +8, +1 ≈ 26
+  - String/baryon ratio: 1062/198 ≈ 5.36, and 198/7.494 ≈ 26.4
+- **Gauge scale: √7× ≈ 2.646** — verified by glueball mass prediction (0.2% error)
+  - BCC coordination: 8 neighbors
+  - m_0++ / sqrt(σ) = 5.81 (BCC) → 1501.5 MeV (PDG f_0(1505): 1505 MeV)
+  - **Geometric/algebraic origin:** 7-gon (heptagon) — unconstructible regular polygon requiring cubic equation
+  - The √7 appears in heptagon trigonometric values; BCC gauge dynamics has underlying **cubic algebraic structure**
 
-The 26× coarse-graining connects Planck-scale physics (5-7 MeV/tick) to hadronic scale (198 MeV/link).
+The **26×** connects Planck-scale to hadronic scale (matter sector).
+The **√7×** connects BCC to physical gauge scale (gauge sector), rooted in cubic algebra.
 
 **A2 — Mass is workload.**
 Physical mass-energy is not an added field; it is the *occupancy* of the network.
