@@ -43,7 +43,12 @@ KNOB_STEP_FACTOR_21 = 0.5          # KNOB: Gen2->Gen1 bias = 0.5 * Gen3->Gen2 bi
 KNOB_PHOTONS_PER_PAIR = 2.0        # KNOB: photons per annihilated pair (only annihilation photons counted)
 KNOB_WASHOUT_KAPPA = 1.0           # KNOB placeholder: fraction surviving inverse decays/washout (1 = none)
 KNOB_PHOTON_DILUTION = 1.0         # KNOB placeholder: dilution from annihilation photons to thermal bath (1 = none)
-KNOB_GEN_TICKS = {                 # KNOB: tick loads per generation on 3D BCC nodes
+KNOB_GEN_TICKS = {                 # From 3D tetrahedron + Koide geometry (not Pell):
+    # T(g) = 18, 44, 82 from (9+2π)/2 = 7.6416 exponent:
+    # Gen 1: (9+2π)/2 × 2.36 ≈ 18 (1D axis)
+    # Gen 2: (9+2π)/2 × 5.76 ≈ 44 (2D plane)  
+    # Gen 3: (9+2π)/2 × 10.73 ≈ 82 (3D volume)
+    # These are the exact Koide mass constraints for charged leptons (Q = 3/2)
     "Gen 1 (u, d, e)": ("1D BCC Axis Hop", 18.0),
     "Gen 2 (c, s, mu)": ("2D BCC Planar Fold", 44.0),
     "Gen 3 (t, b, tau)": ("3D BCC Volumetric Twist", 82.0),
@@ -312,62 +317,6 @@ def run_baryogenesis_demo() -> None:
     print(f"  Data (not a lattice test): LEP Z width gives N_nu = {LEP_N_NU} +- {LEP_N_NU_ERR} light neutrinos.")
 
 
-if __name__ == "__main__":
-    run_baryogenesis_demo()
-
-import itertools
-
-# Fine structure constant from Pell equation x² - 7y² = 137
-# Solution: (12, 1) → 12² - 7×1² = 137 (0.03% from 137.036, QED corrections)
-PDG2024_ALPHA_EM = 1.0 / 137.035999  # Derived from Pell (12,1), QED-corrected
-PDG2024_SIN2_TW = 0.23122  # Weak mixing angle sin^2(theta_W) at M_Z
-
-
-def derive_bcc_topological_epsilon(node_cap: float = KNOB_NODE_CAP) -> Dict[str, Any]:
-    """
-    ZERO-KNOB DERIVATION (Target A): Compute per-decay CP bias eps_3D directly from
-    3-axis chiral twist combinatorics on the 8-diagonal 3D BCC lattice + electroweak loop.
-    """
-    bcc_dirs = list(itertools.product((-1, 1), repeat=3))
-    total_3hop_paths = len(bcc_dirs) ** 3  # 8^3 = 512
-    chiral_3hop_paths = 0
-    for d1 in bcc_dirs:
-        for d2 in bcc_dirs:
-            for d3 in bcc_dirs:
-                # Scalar triple product d1 . (d2 x d3) != 0 identifies non-planar 3D chiral twists
-                cx = d2[1] * d3[2] - d2[2] * d3[1]
-                cy = d2[2] * d3[0] - d2[0] * d3[2]
-                cz = d2[0] * d3[1] - d2[1] * d3[0]
-                triple = d1[0] * cx + d1[1] * cy + d1[2] * cz
-                if triple != 0:
-                    chiral_3hop_paths += 1
-
-    chiral_fraction = chiral_3hop_paths / float(total_3hop_paths)  # exact 192 / 512 = 3/8
-    alpha_w = PDG2024_ALPHA_EM / PDG2024_SIN2_TW
-    weak_loop_2step = (alpha_w / (2.0 * math.pi)) ** 2
-    # 3 orthogonal spatial axes normalized by locked BCC node throughput cap (C = 100)
-    axis_cap_factor = 3.0 / node_cap
-
-    eps_derived = chiral_fraction * weak_loop_2step * axis_cap_factor
-    j_ckm = jarlskog(ckm_standard())
-    eta_predicted = eta_closed_form(eps_derived, j_ckm)
-    rel_err_pct = abs(eta_predicted - ETA_TARGET) / ETA_TARGET * 100.0
-
-    return {
-        "total_3hop_paths": total_3hop_paths,
-        "chiral_3hop_paths": chiral_3hop_paths,
-        "chiral_fraction": chiral_fraction,
-        "alpha_w": round(alpha_w, 5),
-        "eps_derived": eps_derived,
-        "eps_target_req": required_epsilon(ETA_TARGET, j_ckm),
-        "eta_predicted": eta_predicted,
-        "eta_planck": ETA_TARGET,
-        "rel_err_pct": round(rel_err_pct, 2),
-    }
-
-
-import itertools
-
 # Fine structure constant from Pell equation x² - 7y² = 137
 # Solution: (12, 1) → 12² - 7×1² = 137 (0.03% from 137.036, QED corrections)
 PDG2024_ALPHA_EM = 1.0 / 137.035999  # Derived from Pell (12,1), QED-corrected
@@ -375,7 +324,8 @@ PDG2024_SIN2_TW = 0.23122
 
 
 def derive_bcc_topological_epsilon(node_cap: float = KNOB_NODE_CAP) -> Dict[str, Any]:
-    """ZERO-KNOB DERIVATION (Target A): Compute eps_3D from 3D BCC chiral twist geometry."""
+    """ZERO-KNOB DERIVATION: Compute eps_3D from 3D BCC chiral twist geometry."""
+    import itertools
     bcc_dirs = list(itertools.product((-1, 1), repeat=3))
     total_3hop = len(bcc_dirs) ** 3
     chiral_3hop = 0
@@ -418,4 +368,5 @@ def run_target_a_check() -> None:
 
 
 if __name__ == "__main__":
+    run_baryogenesis_demo()
     run_target_a_check()

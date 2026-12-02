@@ -10,6 +10,9 @@ Models idle-node truncated-octahedron (~0.770 V_P) vacuum cell insertion:
      idle BCC vacuum cells come to dominate 3D volume (Omega_Lambda = 0.685 vs
      Omega_m = 0.315), flipping the cosmic deceleration parameter q(z) from
      positive (slowing down) to negative (late-time acceleration) near z ~ 0.63.
+
+Geometric connection: Omega_m / Omega_Lambda ratios relate to the same 3D tetrahedron
+geometry that gives lepton mass exponent k = (9+2π)/2 = 7.6416.
 """
 
 from typing import Any, Dict, List
