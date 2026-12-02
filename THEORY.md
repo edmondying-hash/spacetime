@@ -21,21 +21,24 @@
 
 ## 1. Axioms of the Network
 
-**A1 — The substrate is 3D BCC geometry (not 4D spacetime).**
+**A1 — The substrate is a 3D BCC graph (no spatial or temporal directions).**
 
-Fundamental structure: **3D Body-Centered Cubic crystal lattice** with 8 diagonal links per node  
-(dual of the bitruncated cubic honeycomb; space-filling Kelvin truncated-octahedron Voronoi cells,  
-$V_{\text{cell}} = 4/3^{3/2} \approx 0.7698\,V_P$ under the locked convention `HOP = "lP"`).
+Fundamental structure: **BCC graph** with 8-neighbor connectivity per node  
+(dual of the bitruncated cubic honeycomb; space-filling Kelvin truncated-octahedron Voronoi cells).
 
-**Key reframe:** "Time" is NOT a lattice direction — it is the **redraw() tick** of network evolution.  
-The 4D spacetime of GR is emergent: 3D space (BCC lattice) + 1D evolution (tick-by-tick redraw).  
-The octahedral symmetry group (O_h, 48 elements) is fundamental; 48 = 8 × 6 (faces × vertices).
+**Key reframe: The lattice has no directions — just connectivity.**
+- **No spatial dimensions:** "3D space" emerges from the 8-neighbor connectivity pattern
+- **No temporal dimension:** "Time" emerges from tick-by-tick redraw() evolution
+- **Fundamental primitives:** Graph connectivity + redraw() rule
+- **Everything else emergent:** Space, time, mass, energy, particles
+
+**The only primitive is the tick** — network state evolution via redraw().
 
 **Deep origin: Pell's equation x² - 7y² = 1.**
 - Fundamental solution: **(8, 3)**
-- 8 = BCC coordination number (8 diagonal links per node)
-- 3 = spatial dimensions
-- The BCC lattice geometry is **derived from** Pell's equation!
+- 8 = graph coordination (8 neighbors, not "8 directions")
+- 3 = graph structure property (not "3 spatial dimensions")
+- The BCC graph structure is **derived from** Pell's equation!
 
 **Successive solutions** to x² - 7y² = 1 give approximations to √7:
 - (8, 3): 8/3 = 2.667 (1.0% error)
@@ -43,6 +46,14 @@ The octahedral symmetry group (O_h, 48 elements) is fundamental; 48 = 8 × 6 (fa
 - (32257, 12192): 32257/12192 = 2.645751 (exact)
 
 The gauge scale √7 is governed by Pell's equation!
+
+**Complete picture:**
+- **Fundamental:** BCC graph (8-neighbor connectivity) + redraw() tick evolution
+- **Emergent:** 3D space (from connectivity pattern), time (from tick count)
+- **Mass:** Workload held during ticks (E = W × κ)
+- **κ values:** Derived from graph geometry (26× octahedral, √7× from Pell)
+
+The BCC graph isn't embedded in spacetime — **it's spacetime itself**. The 8-neighbor pattern is the "3D space" we experience, and the redraw() tick sequence is "time".
 
 Every node has fixed capacity $C = 100$ ticks/cycle (`max_node_ticks`) and every link has fixed  
 throughput: **one hop per tick**, so $v_{\text{hop}} = \ell_P/t_P = c$ — a strict round-trip ceiling.
@@ -84,7 +95,8 @@ The **26×** and **√7×** factors come from geometry:
 - 26 = octahedral elements (8+6+12) — matter scale  
 - √7 from Pell's equation x² - 7y² = 1 — gauge scale
 
-**Tick perspective:** "Time" is NOT a lattice direction — it is the **redraw() tick**.  
+**Tick perspective:** "Time" is NOT a dimension — it's the **redraw() tick count**.  
+"Space" is NOT a dimension — it's the **8-neighbor connectivity pattern**.  
 Each tick: network updates (redraw), workload redistributes.  
 Mass = total workload held by the system.
 
