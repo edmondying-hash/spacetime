@@ -73,8 +73,22 @@ The **√7×** connects BCC to physical gauge scale (gauge sector), rooted in Fa
 Physical mass-energy is not an added field; it is the *occupancy* of the network.
 A system of energy $E$ holds the network to a workload $W$ in ticks via the
 dictionary $E = W \cdot \kappa$ with the tick–energy constant $\kappa$
-(`TICK_TO_MEV = 5.0 MeV/tick` — currently declared; see roadmap, D1). Congestion
-$W(r)$ obeys the network's routing/queue dynamics; the Poisson-type relaxation
+(`TICK_TO_MEV = 5.0 MeV/tick` — currently declared; see roadmap, D1).
+
+**Geometric renormalization of κ (Dec 2025):**
+- **Meson baseline:** $\kappa_{\text{meson}} = 5.0$ MeV/tick
+- **Baryon sector:** $\kappa_{\text{baryon}} = 7.494$ MeV/tick (1.5× from diquark binding)
+- **Gauge sector:** $\kappa_{\text{gauge}} = \sqrt{7} \times 5.0 = 13.23$ MeV/tick
+
+The **26×** and **√7×** factors come from geometry:
+- 26 = octahedral elements (8+6+12) — matter scale  
+- √7 from Pell's equation x² - 7y² = 1 — gauge scale
+
+**Tick perspective:** "Time" is NOT a lattice direction — it is the **redraw() tick**.  
+Each tick: network updates (redraw), workload redistributes.  
+Mass = total workload held by the system.
+
+Congestion $W(r)$ obeys the network's routing/queue dynamics; the Poisson-type relaxation
 measured in `gr/` gives $W(r)/C = r_s/r$, and a node at saturation ($W \ge C$)
 is a horizon. *Open: derive $\kappa$ from the axioms rather than declaring it
 (the only fundamental scale of the theory, analogous to the lattice spacing fixed
