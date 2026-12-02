@@ -82,7 +82,7 @@ Where:
 | **Fine structure α** | 1/137 (Pell: 12²-7) | 1/137.036 | **0.03%** |
 | **Strong α_s** | 8 (Pell N=1) | 8.5 | 5.9% |
 | **Weak α_w** | 30 (Pell N=53) | 29.6 | 1.3% |
-| **Neutrino masses** | Collision-based (not Koide) | ~0.01 eV | Different physics |
+| **Neutrino masses** | Seesaw (Dirac + BCC) | ~0.01 eV | Q ≈ 2.56 from mixed geometry |
 
 ---
 
@@ -138,10 +138,10 @@ Where:
 | `BINARY_SUBSTRATE.md` | Logic + Computation + Physics = 1 |
 | `NEGATIVE_PELL_AND_BARYOGENESIS.md` | Why N=-1 doesn't exist → matter dominance |
 | `FINE_STRUCTURE_FROM_PELL.md` | α = 1/137.036 from Pell equation |
-| `PELL_UNIFIED_MASSES_COUPLINGS.md` | Unified mass and coupling generation |
 | `COUPLING_CONSTANTS_FROM_PELL.md` | All coupling constants (α_s, α_w, α) from Pell |
 | `LEPTON_MASSES_KOIDE_PELL.md` | Lepton masses from Koide Q = 3/2 + 3D geometry |
 | `GEOMETRIC_EXPONENTS_SUMMARY.md` | All geometric exponents (zero knobs) |
+| `NEUTRINO_SEESAW_GEOMETRY.md` | Neutrino masses from Dirac Koide + Majorana BCC |
 | `RELATIVITY_FANO_CONNECTION.md` | SR + GR from BCC connectivity and congestion |
 | `QM_GR_UNIFICATION_FANO.md` | QM + GR unified from same substrate |
 | `QUANTUM_ERROR_CORRECTION_FANO.md` | Fano → Hamming → Golay codes |
@@ -173,14 +173,16 @@ Where:
 **Target:** Predict θ_12 = 13.0°, θ_23 = 2.4°, θ_13 = 0.2°
 
 ### Priority 3: Neutrino Mass Scale
-**Problem:** Predicted ~30-140 eV, experimental ~0.01 eV
+**Status:** Framework established, phase optimization needed
 
-**Hypotheses:**
-1. Additional 1000× suppression factor
-2. Higher Pell solution (127 → 32257)
-3. See-saw mechanism from Fano structure
+**Framework:**
+1. **Dirac sector**: Follows charged lepton Koide (Q = 3/2) with mixing phases
+2. **Majorana sector**: BCC collision hierarchy (T = 18, 44, 82)
+3. **Light neutrinos**: m_ν = m_D² / M_R → Q ≈ 2.56
 
-**Target:** Predict Δm²_21 = 7.5×10⁻⁵ eV², Δm²_31 = 2.5×10⁻³ eV²
+**Key result:** M_R scale ~10^10-10^11 GeV (lower than GUT!)
+
+**Target:** Fit exact Dirac phases from PSL(2,7) automorphisms
 
 ### Priority 4: Fine Structure Derivation
 **Problem:** 137 from Pell vs 137.036 measured

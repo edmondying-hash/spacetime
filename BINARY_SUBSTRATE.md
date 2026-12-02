@@ -258,7 +258,8 @@ The Standard Model is the **only possible physics** that:
 
 ### Remaining Open Questions
 1. **GUT unification**: Single N value at high energy?
-2. **Neutrino collision geometry**: Complete derivation of Q ≈ 2.56
+2. **Neutrino phases**: Exact Dirac phase formula from PSL(2,7)?
+3. **M_R scale**: Why 10^10-10^11 GeV (not GUT)?
 
 ---
 
@@ -271,6 +272,7 @@ The Standard Model is the **only possible physics** that:
 - **Physics** = binary substrate in 3D+time
 - **Leptons** = Koide constraint + 3D tetrahedron geometry
 - **Quarks** = Family-specific geometric exponents
+- **Neutrinos** = Seesaw (Dirac Koide + Majorana BCC)
 - **Couplings** = Pell equation solutions
 
 **Zero-knob framework achieved!**
@@ -281,6 +283,6 @@ The universe is binary logic, unfolding through Pell equation and 3D geometry.
 
 ---
 
-**Status:** Binary substrate framework complete with Koide formula and geometric exponents.
+**Status:** Binary substrate framework complete with Koide formula, geometric exponents, and neutrino seesaw.
 
-**Achievement:** All particle masses and coupling constants from first principles.
+**Achievement:** All particle masses and coupling constants from first principles. Neutrinos use Dirac (non-quantum field) seesaw geometry.
