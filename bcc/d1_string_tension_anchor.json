@@ -1,0 +1,23 @@
+{
+  "target": "D1-string-tension",
+  "script": "bcc/bcc_d1_string_tension_anchor.py",
+  "target_I_data": {
+    "sqrt_sigma_lattice": 0.6437,
+    "sqrt_sigma_mev": 683.5,
+    "bcc_4d_ratio": 1.55
+  },
+  "kappa_derivation": {
+    "meV_per_lattice_unit": 1061.8,
+    "kappa_implied": 1061.8,
+    "kappa_meson": 5.0,
+    "kappa_baryon": 7.494,
+    "coarse_graining_factor": 212.4
+  },
+  "wilson_check": {
+    "W_2x2": 0.11736,
+    "sigma_from_wilson": 0.536,
+    "measured_sigma": 0.414,
+    "ratio": 1.29
+  },
+  "conclusion": "String tension gives kappa = 1061.8 MeV/tick. Coarse-graining factor = 212.4\u00d7 connects gauge to matter sector. This factor needs derivation from BCC geometry + quantum fluctuations."
+}
