@@ -38,6 +38,7 @@ Pell Equation: x² - 7y² = N
     ├─ N=1: Mass hierarchy (T(g) = 18, 44, 82)
     ├─ N=137: Fine structure α = 1/137 (12² - 7)
     └─ N=53: Weak coupling α_w = 1/30
+    └─ N=-1: DOES NOT EXIST → matter dominance
     ↓
 3D Tetrahedron + Sphere (Koide Q = 3/2)
     ↓
@@ -135,12 +136,15 @@ Where:
 | `COMPLETE_FRAMEWORK_SUMMARY.md` | Complete framework with all predictions |
 | `ALGEBRAIC_FUNDAMENTATION.md` | Why Fano is inevitable |
 | `BINARY_SUBSTRATE.md` | Logic + Computation + Physics = 1 |
+| `NEGATIVE_PELL_AND_BARYOGENESIS.md` | Why N=-1 doesn't exist → matter dominance |
 | `FINE_STRUCTURE_FROM_PELL.md` | α = 1/137.036 from Pell equation |
 | `PELL_UNIFIED_MASSES_COUPLINGS.md` | Unified mass and coupling generation |
 | `COUPLING_CONSTANTS_FROM_PELL.md` | All coupling constants (α_s, α_w, α) from Pell |
+| `LEPTON_MASSES_KOIDE_PELL.md` | Lepton masses from Koide Q = 3/2 + 3D geometry |
+| `GEOMETRIC_EXPONENTS_SUMMARY.md` | All geometric exponents (zero knobs) |
+| `RELATIVITY_FANO_CONNECTION.md` | SR + GR from BCC connectivity and congestion |
 | `QM_GR_UNIFICATION_FANO.md` | QM + GR unified from same substrate |
 | `QUANTUM_ERROR_CORRECTION_FANO.md` | Fano → Hamming → Golay codes |
-| `TABLE_TAU_PREDICTION.md` | Falsifiable tau mass prediction |
 | `VERIFICATION_PACKAGE.md` | How to reproduce results |
 | `README.md` | This file |
 

@@ -93,6 +93,8 @@ Gravity (W(r)/C) = Workload distribution in same units
 ```
 - **Same "workload" concept:** Particle = localized W, Gravity = W(r) distribution
 - **E = mc² emerges:** Workload is invariant across Lorentz boosts
+- **Mass from Koide:** W = T(g) × κ_lepton for charged leptons (Q = 3/2 exact)
+- **Mass hierarchy:** T(g) = 18, 44, 82 from 3D tetrahedron geometry (k = (9+2π)/2)
 
 ### Higgs Mechanism Connection
 ```
