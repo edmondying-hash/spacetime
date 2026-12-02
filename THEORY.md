@@ -46,11 +46,15 @@ throughput: **one hop per tick**, so $v_{\text{hop}} = \ell_P/t_P = c$ — a str
   - **Deep structure: Fano plane** — finite projective plane with 7 points + 7 lines
   - 7-gon (heptagon): unconstructible regular polygon requiring cubic equation
   - PSL(2,7): automorphism group of Fano plane, order 168
-  - Connection to octonions (7 imaginary units), exceptional Lie groups (G₂)
-  - **Implication:** QCD-like gauge dynamics (SU(3)) may emerge from Fano plane / octonion geometry
+  - **SU(2)–SU(3) unification:** PSL(2,7) ≅ PSL(3,2) — the same simple group of order 168
+  - Our simulation: SU(2) gauge theory (lattice scale)
+  - Real QCD: SU(3) gauge theory (physical scale)
+  - **The Fano plane geometry underlies both gauge groups!**
 
 The **26×** connects Planck-scale to hadronic scale (matter sector).
 The **√7×** connects BCC to physical gauge scale (gauge sector), rooted in Fano plane / Fano geometry.
+
+**F1 gauge dynamics (new open question):** Derive why PSL(2,7) ≅ PSL(3,2) manifests as SU(2) at lattice scale and SU(3) at physical scale. The Fano plane is the **single algebraic origin** of all QCD-like gauge physics.
 
 **A2 — Mass is workload.**
 Physical mass-energy is not an added field; it is the *occupancy* of the network.
