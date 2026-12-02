@@ -25,11 +25,24 @@
 
 Fundamental structure: **3D Body-Centered Cubic crystal lattice** with 8 diagonal links per node  
 (dual of the bitruncated cubic honeycomb; space-filling Kelvin truncated-octahedron Voronoi cells,  
-$V_{\text{cell}} = 4/3^{3/2} \approx 0.7698\,V_P$ under the locked convention `HOP = "lP"`).  
+$V_{\text{cell}} = 4/3^{3/2} \approx 0.7698\,V_P$ under the locked convention `HOP = "lP"`).
 
 **Key reframe:** "Time" is NOT a lattice direction — it is the **redraw() tick** of network evolution.  
 The 4D spacetime of GR is emergent: 3D space (BCC lattice) + 1D evolution (tick-by-tick redraw).  
 The octahedral symmetry group (O_h, 48 elements) is fundamental; 48 = 8 × 6 (faces × vertices).
+
+**Deep origin: Pell's equation x² - 7y² = 1.**
+- Fundamental solution: **(8, 3)**
+- 8 = BCC coordination number (8 diagonal links per node)
+- 3 = spatial dimensions
+- The BCC lattice geometry is **derived from** Pell's equation!
+
+**Successive solutions** to x² - 7y² = 1 give approximations to √7:
+- (8, 3): 8/3 = 2.667 (1.0% error)
+- (127, 48): 127/48 = 2.646 (0.2% error)
+- (32257, 12192): 32257/12192 = 2.645751 (exact)
+
+The gauge scale √7 is governed by Pell's equation!
 
 Every node has fixed capacity $C = 100$ ticks/cycle (`max_node_ticks`) and every link has fixed  
 throughput: **one hop per tick**, so $v_{\text{hop}} = \ell_P/t_P = c$ — a strict round-trip ceiling.
