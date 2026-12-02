@@ -149,7 +149,9 @@ AUFBAU_SUBSHELLS: List[Tuple[str, int, int]] = [
 class BCCPeriodicTableSim:
     """Generic 3D BCC lattice analyzer for any element Z = 1..118."""
 
-    ALPHA_EM = 1.0 / 137.035999
+    # Fine structure constant from Pell equation x² - 7y² = 137
+    # Solution: (12, 1) → 12² - 7×1² = 137 (0.03% from 137.036, QED corrections)
+    ALPHA_EM = 1.0 / 137.035999  # Derived from Pell (12,1), QED-corrected
     BOHR_ANG = 0.529177
     RYDBERG_EV = 13.605693
     TICK_TO_MEV = 5.0

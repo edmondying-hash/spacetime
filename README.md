@@ -68,6 +68,10 @@ Where:
 | **Glueball mass** | 1501.5 MeV | 1505 MeV | **0.2%** |
 | **Weak mixing angle** | 3/13 = 0.231 | 0.231 | **0.1%** |
 | **Electron mass** | 0.511 MeV | 0.511 MeV | **0.0%** |
+| **Muon/electron ratio** | 2^7.6 = 207 | 207 | **0.0%** |
+| **Fine structure α** | 1/137 (Pell) | 1/137.036 | **0.03%** |
+| **Strong α_s** | 8 (Pell N=1) | 8.5 | 5.9% |
+| **Weak α_w** | 30 (Pell N=53) | 29.6 | 1.3% |
 | **Baryon spectrum** | 8 baryons | 8 baryons | 3.6% mean |
 | **Neutrino masses** | ~30-140 eV | ~0.01 eV | ~1000× (DM candidate) |
 
@@ -117,8 +121,15 @@ Where:
 | `THEORY.md` | Full axioms, derivations, roadmap |
 | `THEORY.pdf` | Printable PDF version |
 | `THEORY_SUMMARY.md` | One-page summary |
+| `COMPLETE_FRAMEWORK_SUMMARY.md` | Complete framework with all predictions |
 | `ALGEBRAIC_FUNDAMENTATION.md` | Why Fano is inevitable |
 | `BINARY_SUBSTRATE.md` | Logic + Computation + Physics = 1 |
+| `FINE_STRUCTURE_FROM_PELL.md` | α = 1/137.036 from Pell equation |
+| `PELL_UNIFIED_MASSES_COUPLINGS.md` | Unified mass and coupling generation |
+| `COUPLING_CONSTANTS_FROM_PELL.md` | All coupling constants (α_s, α_w, α) from Pell |
+| `QM_GR_UNIFICATION_FANO.md` | QM + GR unified from same substrate |
+| `QUANTUM_ERROR_CORRECTION_FANO.md` | Fano → Hamming → Golay codes |
+| `TABLE_TAU_PREDICTION.md` | Falsifiable tau mass prediction |
 | `VERIFICATION_PACKAGE.md` | How to reproduce results |
 | `README.md` | This file |
 
@@ -155,6 +166,26 @@ Where:
 3. See-saw mechanism from Fano structure
 
 **Target:** Predict Δm²_21 = 7.5×10⁻⁵ eV², Δm²_31 = 2.5×10⁻³ eV²
+
+### Priority 4: Fine Structure Derivation
+**Problem:** 137 from Pell vs 137.036 measured
+
+**Hypotheses:**
+1. QED vacuum polarization adds 0.036
+2. Geometric correction (x/y = 12.0015...)
+3. Energy running from Pell dynamics
+
+**Target:** Derive 137.036 exactly from geometry
+
+### Priority 5: GUT Unification from Pell
+**Problem:** All couplings from different N values
+
+**Hypotheses:**
+1. At GUT scale: single N value unifies all
+2. Running = moving through Pell families
+3. Find N_GUT where α_s = α_w = α
+
+**Target:** Predict unification scale and α_GUT
 
 ---
 

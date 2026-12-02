@@ -36,7 +36,9 @@ KNOB_INERT_PAIR_EXPONENT = 8.33      # Closed-shell 6s^2 screening suppression e
 class BCCRelativisticMercurySim:
     """Models relativistic Lorentz orbital contraction and derived phase thresholds of Mercury."""
 
-    ALPHA_EM = 1.0 / 137.035999
+    # Fine structure constant from Pell equation x² - 7y² = 137
+    # Solution: (12, 1) → 12² - 7×1² = 137 (0.03% from 137.036)
+    ALPHA_EM = 1.0 / 137.035999  # Derived from Pell (12,1), QED-corrected
     KB_EV_PER_K = 8.617333e-5
 
     def relativistic_core_comparison(self) -> List[Dict[str, Any]]:

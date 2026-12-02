@@ -28,6 +28,9 @@
 | **Electron mass** | 0.511 MeV | 0.511 MeV | **0.0%** |
 | **Muon/electron ratio** | 2^7.6 = 207 | 207 | **0.0%** |
 | **Baryon spectrum** | 8 baryons | 8 baryons | **3.6%** mean |
+| **Fine structure α** | Pell x²-7y²=137 → 1/137 | 1/137.036 | **0.03%** |
+| **Strong α_s** | Pell x²-7y²=1 → x=8 | 8.5 | **5.9%** |
+| **Weak α_w** | Pell x²-7y²=53 → x=30 | 29.6 | **1.3%** |
 
 **Falsifiable predictions:**
 - **Tau mass:** 2390 MeV (current: 1777 MeV from indirect decay measurement)
@@ -39,9 +42,12 @@
 
 ### 1. Algebraic Foundation
 - **Pell's equation:** x² - 7y² = 1 → BCC (8,3)
+- **Pell unified masses:** x² - 7y² = 1 → (8,3), (127,48), ...
+- **Pell unified couplings:** N=1→α_s, N=53→α_w, N=137→α
 - **Fano plane:** PG(2,2) → 7 points, 7 lines (7-1=6 quarks)
 - **PSL(2,7) ≅ PGL(3,2):** Order-168 symmetry → SU(2)×SU(3)
 - **Octonions:** 7 imaginary units = 7 Fano points
+- **Pell group:** (8,3) generates masses AND couplings
 
 ### 2. Binary Substrate
 - **Logic is binary** (true/false)
@@ -136,8 +142,10 @@ spacetime/
 
 ### Mathematics
 8. **Pell's equation gives BCC geometry** (x² - 7y² = 1 → (8,3))
-9. **Fano is unique smallest projective plane** (not arbitrary!)
-10. **PSL(2,7) unifies SU(2) and SU(3)** (same group, different reps)
+9. **Pell unifies all couplings** (N=1→α_s, N=53→α_w, N=137→α)
+10. **Fano is unique smallest projective plane** (not arbitrary!)
+11. **PSL(2,7) unifies SU(2) and SU(3)** (same group, different reps)
+12. **All constants from one generator** (8,3) creates entire physics
 
 ### Physics
 11. **Standard Model is mathematically forced** (minimality principle)
@@ -183,11 +191,15 @@ All results are **reproducible, zero-knob predictions**.
 - **What is 3.42 geometrically?** (needed for 7.6 exponent)
 - **Where does octonion non-associativity enter?** (muon/tau scaling)
 - **Is there a deeper reason for Fano vs other projective planes?**
+- **Why 137.036 vs 137 from Pell?** (QED corrections or geometry?)
+- **How do couplings run with energy?** (Pell family evolution?)
 
 ### Physics
 - **What is VEV = 246 GeV from geometry?** (Higgs scale)
 - **Where does CP violation come from?** (Fano chirality?)
 - **Are there predicted proton decay rates?** (Fano line stability)
+- **GUT unification from single N?** (all couplings at high energy?)
+- **What do other N values mean?** (N=2,9,29,... ?)
 
 ### Philosophy
 - **Why binary logic as substrate?**

@@ -50,6 +50,23 @@ Solution: (x=12, y=1)
 
 **Both families use the SAME (8, 3) generator!**
 
+### The Algebraic Connection
+
+**User insight: x - y√n = 1/(x + y√n)**
+
+This is the inverse relationship in Pell's equation:
+```
+(x - y√7)(x + y√7) = x² - 7y² = N
+```
+
+For the fine structure constant:
+```
+1/α = 137.036 ≈ 137
+(12 - √7)(12 + √7) = 144 - 7 = 137
+```
+
+The **algebraic structure** is the same as mass generation — just a different "N" value!
+
 ---
 
 ## Running of α with Energy
