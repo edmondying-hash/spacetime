@@ -1,28 +1,47 @@
 # The 3D BCC Spacetime Network: Axioms, Dictionary & Derivation Roadmap
 
-**Status:** WORK IN PROGRESS — draft scaffold for the theory document.
-**Author:** Edmond (with implementation support).
-**Companion artifacts:** `PREREGISTRATION.md` (locked protocol), `bcc_config.py` (knob registry),
-`bcc/bcc_glueball_scaling.json` + `bcc/cubic_control.json` (Target F/G results).
+**Status:** SUBSTRATE FRAMEWORK — 3D BCC geometry is fundamental, 4D is emergent from tick evolution.  
+**Author:** Edmond (with implementation support).  
+**Companion artifacts:** `PREREGISTRATION.md` (locked protocol), `bcc_config.py` (knob registry),  
+`bcc/bcc_glueball_scaling.json` + `bcc/cubic_control.json` (Target F/G results),  
+`bcc/derive_26_factor.json` (26× coarse-graining derived from octahedral geometry).
 
-> The benchmark repository demonstrates *that* the network reproduces quantitative
-> physics across six domains. This document states *why*: it fixes the axioms, the
-> mass–workload dictionary, and a per-knob derivation roadmap, so that every number
-> is either (i) derived from the axioms, (ii) measured by the network, or (iii)
-> honestly declared as an input — never hidden.
+> The benchmark repository demonstrates *that* the network reproduces quantitative  
+> physics across six domains. This document states *why*: it fixes the axioms, the  
+> mass–workload dictionary, and a per-knob derivation roadmap, so that every number  
+> is either (i) derived from the axioms, (ii) measured by the network, or (iii)  
+> honestly declared as an input — never hidden.  
+>  
+> **Key insight (Dec 2025):** The fundamental substrate is **3D BCC geometry**, not 4D spacetime.  
+> "Time" is the redraw() tick, not a lattice direction. All physics (glueballs, hadrons,  
+> gravity) emerge from the same 3D substrate: octahedral symmetry (8+6+12 = 26 elements)  
+> sets the coarse-graining scale (26× renormalization).
 
 ---
 
 ## 1. Axioms of the Network
 
-**A1 — The substrate is a finite-capacity network.**
-Space is a 3D Body-Centered Cubic crystal lattice with 8 diagonal links per node
-(the dual of the bitruncated cubic honeycomb; space-filling Kelvin truncated-
-octahedron Voronoi cells, $V_{\text{cell}} = 4/3^{3/2} \approx 0.7698\,V_P$
-under the locked convention `HOP = "lP"`). Every node has a fixed processing
-capacity $C = 100$ ticks/cycle (`max_node_ticks`) and every link a fixed
-throughput: **one hop per tick**, so the local propagation speed is exactly
-$v_{\text{hop}} = \ell_P/t_P = c$ — a strict round-trip throughput ceiling.
+**A1 — The substrate is 3D BCC geometry (not 4D spacetime).**
+
+Fundamental structure: **3D Body-Centered Cubic crystal lattice** with 8 diagonal links per node  
+(dual of the bitruncated cubic honeycomb; space-filling Kelvin truncated-octahedron Voronoi cells,  
+$V_{\text{cell}} = 4/3^{3/2} \approx 0.7698\,V_P$ under the locked convention `HOP = "lP"`).  
+
+**Key reframe:** "Time" is NOT a lattice direction — it is the **redraw() tick** of network evolution.  
+The 4D spacetime of GR is emergent: 3D space (BCC lattice) + 1D evolution (tick-by-tick redraw).  
+The octahedral symmetry group (O_h, 48 elements) is fundamental; 48 = 8 × 6 (faces × vertices).
+
+Every node has fixed capacity $C = 100$ ticks/cycle (`max_node_ticks`) and every link has fixed  
+throughput: **one hop per tick**, so $v_{\text{hop}} = \ell_P/t_P = c$ — a strict round-trip ceiling.
+
+**Derived coarse-graining (Dec 2025):** 1 effective "link" = 26 Planck ticks.  
+This 26× factor appears everywhere:
+- BCC octahedral: 8 faces + 6 vertices + 12 edges = 26
+- BCC 3-shell neighbors: 8 + 6 + 12 = 26
+- F1 baryon: W_BASE = 17, +8, +1 ≈ 26
+- String/baryon ratio: 1062/198 ≈ 5.36, and 198/7.494 ≈ 26.4
+
+The 26× coarse-graining connects Planck-scale physics (5-7 MeV/tick) to hadronic scale (198 MeV/link).
 
 **A2 — Mass is workload.**
 Physical mass-energy is not an added field; it is the *occupancy* of the network.
