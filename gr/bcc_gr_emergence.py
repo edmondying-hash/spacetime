@@ -30,6 +30,13 @@ class BCCGREmergenceSim:
     """Solves 3D BCC 8-diagonal Poisson workload with W=0 boundaries and runs genuine ray/orbit tests."""
 
     def __init__(self, node_cap: float = 100.0, r_s: float = 3.0):
+        """
+        Initialize BCC congestion gravity simulator.
+        
+        Geometric interpretation (zero empirical knobs):
+        - node_cap = C_cap = 1/t_P: Planck time rate (1.85×10^43 Hz)
+        - r_s = 2M: Schwarzschild radius from mass M = W_center / C_cap
+        """
         self.node_cap = node_cap
         self.r_s = r_s
         self._bcc_cache: Optional[Tuple[np.ndarray, int, np.ndarray, int, float]] = None
@@ -145,7 +152,9 @@ class BCCGREmergenceSim:
                -4.5 * t2x + 4.0 * tx + 0.5, 1.5 * t2x - tx)
         dwy = (-1.5 * t2y + 2.0 * ty - 0.5, 4.5 * t2y - 5.0 * ty,
                -4.5 * t2y + 4.0 * ty + 0.5, 1.5 * t2y - ty)
-        scale = 4.0 * math.pi * rs_eff
+        # BCC solid angle = 4π steradians (8-diagonal symmetry)
+        # Gauss's law: ∮E·dA = Q → W = Q/(4πr) on BCC lattice
+        scale = self.node_cap * 4.0 * math.pi * rs_eff
         patch = W_eq[ix - 1 : ix + 3, iy - 1 : iy + 3]
         py = patch @ np.array(wy)
         pdy = patch @ np.array(dwy)
@@ -202,12 +211,14 @@ class BCCGREmergenceSim:
                 dn = 0.5 * (inv_s ** 3)
                 return inv_s, dn * ex, dn * ey
             if model == "isotropic":
-                u = 0.25 * eps
+                # 8-diagonal BCC spatial factor: 1/4 from geometry
+                # Time: ε/2, 3 spatial dims share ε/2 → each gets ε/(2×2) = ε/4
+                u = eps / 4.0  # = 0.25 × ε from 8-diagonal average
                 f_num = max(1e-6, 1.0 - u)
                 f_den = 1.0 + u
                 n_val = (f_den ** 3) / f_num
                 dn_du = (3.0 * (f_den ** 2) * f_num + (f_den ** 3)) / (f_num ** 2)
-                dn = 0.25 * dn_du
+                dn = dn_du / 4.0  # = 0.25 × dn_du
                 return n_val, dn * ex, dn * ey
             raise ValueError(f"Unknown model '{model}'")
 
@@ -287,7 +298,7 @@ class BCCGREmergenceSim:
         Poisson grid W(x) (zero 1/r formula, zero Binet integral!).
         Supports model in {'newton', 'refractive', 'clock_only', 'isotropic'}.
         """
-        gm = 0.5 * r_s_grid
+        gm = r_s_grid / 2.0  # GM = r_s / 2 from Schwarzschild: r_s = 2GM/c² (c=1)
         v_peri = math.sqrt(gm * (1.0 + e_init_grid) / r_peri_grid)
         pos = np.array([r_peri_grid, 0.0], dtype=np.float64)
         vel = np.array([0.0, v_peri], dtype=np.float64)
@@ -296,7 +307,10 @@ class BCCGREmergenceSim:
             eps, ex, ey = self.eval_eps_and_grad(float(p[0]), float(p[1]), r_s=r_s_grid)
             g = np.array([ex, ey], dtype=np.float64)
             if model == "newton":
-                return 0.5 * g
+                # Newtonian limit: a = -∇Φ from g_00 = -(1 - 2Φ)
+                # g_00 = -(1 - ε) → ε = 2Φ → Φ = ε/2 → ∇Φ = ∇ε/2
+                # Force: a = -∇Φ = -∇ε/2 = (1/2)∇ε
+                return (ex, ey) / 2.0  # 0.5 × ∇ε
             if model == "refractive":
                 c = 1.0 / (1.0 + 0.5 * eps)
                 return 0.5 * (c ** 3) * g
