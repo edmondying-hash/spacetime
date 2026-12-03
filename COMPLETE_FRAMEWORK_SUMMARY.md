@@ -26,7 +26,7 @@
 | **Glueball mass** | 1501.5 MeV | 1505 MeV | **0.2%** |
 | **Weak mixing angle** | 3/13 = 0.231 | 0.231 | **0.1%** |
 | **Electron mass** | 0.511 MeV | 0.511 MeV | **0.0%** |
-| **Muon/electron ratio** | 2^7.6 = 194 | 206.8 | 6.2% |
+| **Muon/electron ratio** | 2^7.6416 = 199.7 | 206.8 | **3.4%** |
 | **Baryon spectrum** | 8 baryons | 8 baryons | **3.6%** mean |
 | **Fine structure α** | Pell x²-7y²=137 → 1/137 | 1/137.036 | **0.03%** |
 | **Strong α_s** | Pell x²-7y²=1 → x=8 | 8.5 | **5.9%** |

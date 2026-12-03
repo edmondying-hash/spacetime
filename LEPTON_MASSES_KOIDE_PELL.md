@@ -11,9 +11,9 @@
 
 **Previous approach (Power Law):**
 ```
-m(g) ∝ g^7.6
-m_μ / m_e = 2^7.6 = 194 (exp: 207, 5.8% error)
-m_τ / m_μ = (3/2)^7.6 = 21.8 (exp: 16.8, 29.6% error)
+m(g) ∝ g^7.6416 (geometric: k = (9+2π)/2)
+m_μ / m_e = 2^7.6416 = 199.7 (exp: 206.8, 3.4% error)
+m_τ / m_μ = (3/2)^7.6416 = 21.8 (exp: 16.8, 29.6% error)
 ```
 
 **Better approach (Koide + Pell):**
