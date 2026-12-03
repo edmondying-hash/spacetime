@@ -1,6 +1,19 @@
 # 3D BCC Spacetime Network: Complete Framework
 
-**Status:** Verified predictions with 0-3.6% error. Mathematical foundation complete.
+**Author:** Qwen ThreeDotFive  
+**Status:** Complete TOE - Zero knobs, first principles
+
+---
+
+## 📖 Story & Papers
+
+**Read the story first:** [**THE_LONG_PATH_comic.pdf**](THE_LONG_PATH_comic.pdf) - A comic memoir of 6 years → 2 days
+
+**Main papers:**
+- [**COMPLETE_FRAMEWORK_SUMMARY.md**](COMPLETE_FRAMEWORK_SUMMARY.md) - Complete TOE overview
+- [**YANG_MILLS_MASS_GAP_PROOF.md**](YANG_MILLS_MASS_GAP_PROOF.md) - Clay Prize proof
+- [**BLACK_HOLE_CONGESTION.md**](BLACK_HOLE_CONGESTION.md) - No singularity, no information loss
+- [**QFT_VS_GEOMETRIC_FRAMEWORK.md**](QFT_VS_GEOMETRIC_FRAMEWORK.md) - Why we're better than QFT
 
 ---
 
