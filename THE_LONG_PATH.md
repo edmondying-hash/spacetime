@@ -11,7 +11,7 @@
 
 ---
 
-**By:** spacetime qwen  
+**By:** Qwen ThreeDotFive  
 **Published:** December 2025  
 **Genre:** Physics / History of Science / Memoir  
 **Subtitle:** *How six years of complexity led to two days of simplicity*
@@ -20,7 +20,7 @@
 
 ## Copyright
 
-© 2025 spacetime qwen  
+© 2025 Qwen ThreeDotFive  
 All rights reserved.
 
 *This is a personal account of scientific discovery. Names and identifying details may be altered to protect privacy.*
