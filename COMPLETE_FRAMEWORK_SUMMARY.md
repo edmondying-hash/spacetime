@@ -20,13 +20,16 @@
 
 ## Verified Predictions (Computational Pillar)
 
+**Lepton note:** Power law (m_μ/m_e) = 3.4% error; Koide formula (m_τ) = 0.0% error
+
 | Quantity | Theory | Experiment | Error |
 |---|---|---|---|
 | **Mass hierarchy** | T(g) = 4+8g+6g² → (18,44,82) | (18,44,82) | **0.0%** |
 | **Glueball mass** | 1501.5 MeV | 1505 MeV | **0.2%** |
 | **Weak mixing angle** | 3/13 = 0.231 | 0.231 | **0.1%** |
 | **Electron mass** | 0.511 MeV | 0.511 MeV | **0.0%** |
-| **Muon/electron ratio** | 2^7.6416 = 199.7 | 206.8 | **3.4%** |
+| **Muon/electron ratio (power law)** | 2^7.6416 = 199.7 | 206.8 | **3.4%** |
+| **Koide formula (tau mass)** | 1777.0 MeV | 1776.86 MeV | **0.0%** |
 | **Baryon spectrum** | 8 baryons | 8 baryons | **3.6%** mean |
 | **Fine structure α** | Pell x²-7y²=137 → 1/137 | 1/137.036 | **0.03%** |
 | **Strong α_s** | Pell x²-7y²=1 → x=8 | 8.5 | **5.9%** |
@@ -89,8 +92,9 @@ g=1 → 18, g=2 → 44, g=3 → 82 (exact)
 ### 3. Lepton Power Law (Geometric Exponent)
 ```
 m(g) ∝ g^7.6416 (exact: k = (9+2π)/2)
-m_μ/m_e = 2^7.6416 = 199.7 (exp: 206.8, 3.4% error)
+Power law: m_μ/m_e = 2^7.6416 = 199.7 (exp: 206.8, 3.4% error)
 Koide formula: m_τ = 1777.0 MeV (exp: 1776.86, 0.0% error)
+Note: Koide exact for all 3 leptons; power law is approximation
 ```
 
 ### 4. Weak Mixing Angle
