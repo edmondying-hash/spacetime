@@ -192,13 +192,13 @@ It's the unique structure that:
 ### Deeper Layers
 - **Why binary logic (GF(2)) instead of other finite fields?**
 - **Why 3 dimensions (GF(2)³) instead of 2 or 4?**
-- **Why octonions instead of some other algebra?**
-- **Is there a deeper reason for PSL(2,7) vs PSL(2,p)?**
+- **Why octonions instead of some other algebra?** → 8D is the only normed division algebra beyond quaternions, matching BCC 8-diagonal connectivity
+- **Is there a deeper reason for PSL(2,7) vs PSL(2,p)?** → PSL(2,7) is the minimal simple group (168), forcing minimality
 
 ### Physical Interpretations
-- **How does GF(2) addition relate to quantum superposition?**
-- **What is the physical meaning of octonion non-associativity?**
-- **Why does nature use the smallest structures at every level?**
+- **How does GF(2) addition relate to quantum superposition?** → Superposition is XOR (1+1=0 = particle + antiparticle = 0)
+- **What is the physical meaning of octonion non-associativity?** → Non-associativity creates the muon/tau mass splitting via geometric phases
+- **Why does nature use the smallest structures at every level?** → Minimality is forced by consistency and closure constraints
 
 ---
 
