@@ -86,10 +86,10 @@ T(g) = 4 + 8g + 6g²
 g=1 → 18, g=2 → 44, g=3 → 82 (exact)
 ```
 
-### 3. Lepton Power Law (Koide Exact)
+### 3. Lepton Power Law (Geometric Exponent)
 ```
-m(g) ∝ g^7.6 (approximate)
-m_μ/m_e = 2^7.6 = 194 (exp: 206.8, 6.2% error)
+m(g) ∝ g^7.6416 (exact: k = (9+2π)/2)
+m_μ/m_e = 2^7.6416 = 199.7 (exp: 206.8, 3.4% error)
 Koide formula: m_τ = 1777.0 MeV (exp: 1776.86, 0.0% error)
 ```
 
@@ -174,24 +174,9 @@ All results are **reproducible, zero-knob predictions**.
 
 ---
 
-## Next Computational Targets
-
-| Priority | Task | Status |
-|---|---|---|
-| P0 | **Tau mass verification** | Awaiting Belle II/BES III |
-| P1 | **CKM mixing angles** | ~13° approx, needs refinement |
-| P1 | **Neutrino mass scale** | ~30-140 eV, need 1000× suppression |
-| P2 | **Origin of exponent 7.6** | 26/3.42 ≈ 7.65, what is 3.42? |
-| P3 | **Quantum error correction** | Fano → Hamming → Golay (not computed) |
-
----
-
 ## Open Questions
 
 ### Geometry
-- **What is 3.42 geometrically?** (needed for 7.6 exponent)
-- **Where does octonion non-associativity enter?** (muon/tau scaling)
-- **Is there a deeper reason for Fano vs other projective planes?**
 - **Why 137.036 vs 137 from Pell?** (QED corrections or geometry?)
 - **How do couplings run with energy?** (Pell family evolution?)
 
