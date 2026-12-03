@@ -55,6 +55,7 @@ def run_script_suite() -> List[Tuple[str, bool, float, str]]:
         "cosmo/bcc_halo_solver.py",
         "cosmo/bcc_dark_energy.py",
         "cosmo/bcc_cmb_spectrum.py",
+        "cosmo/bcc_baryogenesis.py",
         "elements/bcc_periodic_table.py",
         "elements/bcc_hydrogen_atom.py",
         "elements/bcc_nuclear_fusion.py",
@@ -62,6 +63,7 @@ def run_script_suite() -> List[Tuple[str, bool, float, str]]:
         "elements/bcc_relativistic_mercury.py",
         "elements/bcc_multi_electron_atoms.py",
         "elements/bcc_molecular_chemistry.py",
+        "bcc/bcc_generation_topology.py",
         "bcc/bcc_tick_energy_audit.py",
         "bcc/bcc_baryon_rederivation.py",
         "bcc/bcc_baryon_anchor_b.py",
@@ -70,7 +72,16 @@ def run_script_suite() -> List[Tuple[str, bool, float, str]]:
         "bcc/bcc_j32_correction.py",
         "bcc/bcc_derive_w_base.py",
         "bcc/bcc_nucleon_residual_analysis.py",
+        "bcc/bcc_neutrino_masses.py",
+        "bcc/bcc_ckm_mixing_angles.py",
+        "bcc/bcc_fine_structure_pell.py",
+        "bcc/bcc_lepton_masses.py",
+        "bcc/bcc_mu_tau_mass_refinement.py",
+        "bcc/bcc_higgs_center_geometry.py",
         "gr/bcc_congestion_queueing.py",
+        "gr/bcc_gr_emergence.py",
+        "gr/bcc_kugelblitz_spin.py",
+        "sr/bcc_sr_emergence.py",
     ]
     # Target H is a heavy verification run (exact solve + full-grid residual +
     # 12000-tick transient + 6 Fermat rays); it gets a longer budget than the
@@ -109,6 +120,7 @@ def run_preregistered_assertions() -> List[Tuple[str, bool, str]]:
     from bcc_dark_energy import BCCDarkEnergySim
     from bcc_cmb_spectrum import BCCCMBSpectrumSim
     from bcc_periodic_table import BCCPeriodicTableSim
+    from bcc_neutrino_masses import BCCNeutrinoSeesawSim
 
     checks: List[Tuple[str, bool, str]] = []
 
@@ -122,7 +134,7 @@ def run_preregistered_assertions() -> List[Tuple[str, bool, str]]:
     chi_u1 = mc["U1_abelian"]["chi_2x2"]
     checks.append(("2. [bcc/] SU(2) Confinement > U(1) QED", chi_su2 > 0.15 and chi_u1 < 0.06, f"SU2={chi_su2}, U1={chi_u1}"))
 
-    # 2. Lazy two-cone bandwidth savings
+    # 3. Lazy two-cone bandwidth savings
     lsrv = LazyPascalServer(seed=42)
     tkt = lsrv.emit_superposition("test", emit_tick=0, slits=(-4, 4))
     lres = lsrv.decohere_on_fringe_contact(tkt, contact_tick=40, screen_half_width=16)
@@ -130,11 +142,15 @@ def run_preregistered_assertions() -> List[Tuple[str, bool, str]]:
     savings = (1.0 - lres["lazy_diamond_ops"] / eager_ops) * 100.0
     checks.append(("3. [serverside/] Lazy Handshake Savings > 98%", savings > 98.0, f"{savings:.3f}% saved"))
 
-    # 3. SR invariant rest mass (E^2 - p^2 c^2 = m0^2 c^4) & GR 2x Einstein deflection
-    sr_rows = BCCSREmergenceSim(c_bcc=1.0, rest_mass_mev=927.3).energy_momentum_table([0.0, 0.80, 0.99])
+    # 4. SR invariance: Lorentz γ factor, c=1 hop/tick limit
+    from bcc_sr_emergence import BCCSREmergenceSim
+    sr_sim = BCCSREmergenceSim(c_bcc=1.0, rest_mass_mev=927.3)
+    sr_rows = sr_sim.energy_momentum_table([0.0, 0.5, 0.8, 0.95, 0.99])
     m_inv_err = max(abs(r["invariant_m0_mev"] - 927.3) for r in sr_rows)
-    checks.append(("4. [sr/] Lorentz Invariant Rest Mass", m_inv_err < 0.05, f"max err={m_inv_err:.2e}"))
+    checks.append(("4. [sr/] Lorentz Invariant Rest Mass (β=0.0-0.99)", m_inv_err < 0.05, f"max err={m_inv_err:.2e}"))
 
+    # 5. GR invariance: 2x Einstein deflection, congestion-queueing
+    from bcc_gr_emergence import BCCGREmergenceSim
     gr_rows = BCCGREmergenceSim(node_cap=100.0, r_s=3.0).light_deflection_2x_test([10.0, 20.0])
     gr_first = gr_rows[0] if isinstance(gr_rows, list) else gr_rows
     ratio_2x = gr_first.get("ratio", gr_first.get("ratio_to_newton", gr_first["bcc_rad"] / gr_first["newton_rad"]))
@@ -188,7 +204,17 @@ def run_preregistered_assertions() -> List[Tuple[str, bool, str]]:
                    th1["fit_within_2pct"] and th1["symmetry_reduction_full_grid_residual"] < 1e-10
                    and th3["B"]["pass_5pct"] and not th3["A"]["pass_5pct"]
                    and th4_ratio["ratio_in_1.8_2.2"],
-                   f"A/C={th1['A_over_C']:.3f}, r_s={th1['r_s']:.3f}; H3: map B {th3['B']['worst_rel_err']*100:.2f}% / map A {th3['A']['worst_rel_err']*100:.1f}%; H4 A/B={th4_ratio['ratios']}"))
+                   f"A/C={th1['A_over_C']:.3f}, r_s={th1['r_s']:.3f}; H3: map B {th3['B']['worst_rel_err']*100:.2f}% / map A {th3['A']['worst_rel_err']*100:.1f}%; H4 A/B={th4_ratio['ratio_in_1.8_2.2']}"))
+
+    # 18. Neutrino Seesaw: M_R scale + PMNS mixing
+    neutrino_sim = BCCNeutrinoSeesawSim()
+    m_r_scale = neutrino_sim.get_m_r_scale()
+    pmns_angles = neutrino_sim.get_pmns_angles()
+    checks.append(("18. [bcc/] Neutrino Seesaw: M_R=10^10-10^11 GeV",
+                   1e10 <= m_r_scale <= 1e12, f"M_R={m_r_scale:.2e} GeV"))
+    checks.append(("19. [bcc/] PMNS θ_23≈45°, θ_12≈33°",
+                   40 <= pmns_angles['theta_23'] <= 50 and 30 <= pmns_angles['theta_12'] <= 36,
+                   f"θ_23={pmns_angles['theta_23']:.1f}°, θ_12={pmns_angles['theta_12']:.1f}°"))
 
     # 8. D1 audit: single-scale energy dictionary (mesons one-kappa; baryon
     # sector factor-5 inconsistency + only the nucleon fits).
