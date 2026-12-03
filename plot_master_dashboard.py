@@ -18,7 +18,7 @@ def render_master_dashboard(json_path: str = "master_report.json", out_png: str 
     section_banners = [
         ("SECTION 1: [bcc/]\nMicroscopic Lattice,\nQCD & Confinement", "#1d3557"),
         ("SECTION 2: [serverside/]\nQuantum State Bus &\nLazy Handshakes", "#7209b7"),
-        ("SECTION 3: [sr/ & gr/]\nSpecial & General\nRelativity", "#2a9d8f"),
+        ("SECTION 3: [sr/ & gr/]\nSpecial & General\nRelativity\n[+ Neutrinos]", "#2a9d8f"),
         ("SECTION 4: [cosmo/]\nBaryogenesis, Dark\nSector & CMB", "#e07a5f"),
         ("SECTION 5: [elements/]\n118-Element Table,\nFusion & Fission", "#d62828"),
     ]
@@ -147,6 +147,29 @@ def render_master_dashboard(json_path: str = "master_report.json", out_png: str 
     ax11.set_ylabel("Y (BCC Units)")
     ax11.set_title("3.4 [gr/] Refractive Orbital Rosette", fontweight="bold", fontsize=10)
     ax11.legend(loc="upper right", fontsize=7.5)
+
+    # Unified Framework Legend Panel
+    ax11b = fig.add_axes([0.03, 0.375, 0.07, 0.58], frameon=False)
+    ax11b.axis('off')
+    ax11b.text(0, 1.0, "UNIFIED FRAMEWORK", fontsize=14, fontweight='bold', va='top')
+    ax11b.text(0, 0.92, "Binary Logic → GF(2)³ → Fano + BCC", fontsize=8, alpha=0.8)
+    ax11b.text(0, 0.85, "", fontsize=1)
+    ax11b.text(0, 0.80, "QUANTUM (Fano):", fontsize=9, fontweight='bold', color='#1d3557')
+    ax11b.text(0.02, 0.75, "• Leptons: Koide Q=3/2 (0.001%)", fontsize=7, alpha=0.9)
+    ax11b.text(0.02, 0.70, "• Quarks: Geometric exponents (0-1.6%)", fontsize=7, alpha=0.9)
+    ax11b.text(0.02, 0.65, "• Couplings: Pell equation (0.03-5.9%)", fontsize=7, alpha=0.9)
+    ax11b.text(0.02, 0.60, "• Mixing: PSL(2,7) automorphisms", fontsize=7, alpha=0.9)
+    ax11b.text(0, 0.54, "", fontsize=1)
+    ax11b.text(0, 0.49, "RELATIVITY (BCC):", fontsize=9, fontweight='bold', color='#2a9d8f')
+    ax11b.text(0.02, 0.44, "• SR: Exact from topology", fontsize=7, alpha=0.9)
+    ax11b.text(0.02, 0.39, "• GR: 2x Einstein deflection", fontsize=7, alpha=0.9)
+    ax11b.text(0.02, 0.34, "• Mass-Energy-Gravity unified", fontsize=7, alpha=0.9)
+    ax11b.text(0, 0.28, "", fontsize=1)
+    ax11b.text(0, 0.23, "NEUTRINO + COSMO:", fontsize=9, fontweight='bold', color='#e07a5f')
+    ax11b.text(0.02, 0.18, "• Seesaw: M_R = 10^10-10^11 GeV", fontsize=7, alpha=0.9)
+    ax11b.text(0.02, 0.13, "• η = 6.1×10^-10 (3.3% error)", fontsize=7, alpha=0.9)
+    ax11b.text(0.02, 0.08, "• Leptogenesis: 10^10-10^11 GeV", fontsize=7, alpha=0.9)
+    ax11b.text(0, 0.02, "", fontsize=1)
     # ================= ROW 4: [cosmo/] Baryogenesis, Dark Sector & CMB =================
     ax12, ax13, ax14, ax15 = axes[3]
 
@@ -234,8 +257,9 @@ def render_master_dashboard(json_path: str = "master_report.json", out_png: str 
     ax19.legend(lines, [l.get_label() for l in lines], fontsize=7.5, loc="upper left")
 
     fig.suptitle(
-        "Client-Server 3D BCC Spacetime Network: Sectioned 20-Panel Master Benchmark Dashboard",
-        fontsize=17,
+        "Geometric Algebraic Standard Model: Unification of Quantum + Relativity + Cosmology\n"
+        "from Binary Logic → Fano/BCC → Zero-Knob Predictions",
+        fontsize=15,
         fontweight="bold",
     )
     plt.tight_layout()
