@@ -154,14 +154,17 @@ class BCCGREmergenceSim:
                -4.5 * t2y + 4.0 * ty + 0.5, 1.5 * t2y - ty)
         # BCC solid angle = 4π steradians (8-diagonal symmetry)
         # Gauss's law: ∮E·dA = Q → W = Q/(4πr) on BCC lattice
-        scale = self.node_cap * 4.0 * math.pi * rs_eff
+        # For source q_source = node_cap × 4π × r_s: W = q_source × G_BCC
+        # Return eps = W/node_cap = 4π × r_s × G_BCC
+        scale = 4.0 * math.pi * rs_eff  # 4π × r_s factor
         patch = W_eq[ix - 1 : ix + 3, iy - 1 : iy + 3]
         py = patch @ np.array(wy)
         pdy = patch @ np.array(dwy)
-        val = float(np.dot(wx, py)) * scale
+        W = float(np.dot(wx, py)) * scale
         gx = float(np.dot(dwx, py)) * scale / 2.0
         gy = float(np.dot(wx, pdy)) * scale / 2.0
-        return val, gx, gy
+        eps = W
+        return eps, gx, gy
 
     def time_dilation_profile(self, radii: List[float]) -> List[Dict[str, Any]]:
         """Compare emergent 3D BCC Poisson clock rate sqrt(1 - W(r)/C_cap) vs. Schwarzschild g_00."""
@@ -211,14 +214,16 @@ class BCCGREmergenceSim:
                 dn = 0.5 * (inv_s ** 3)
                 return inv_s, dn * ex, dn * ey
             if model == "isotropic":
-                # 8-diagonal BCC spatial factor: 1/4 from geometry
-                # Time: ε/2, 3 spatial dims share ε/2 → each gets ε/(2×2) = ε/4
-                u = eps / 4.0  # = 0.25 × ε from 8-diagonal average
+                # Isotropic metric: ds² = -(1-eps)dt² + (1+eps)(dx²+dy²+dz²)
+                # Effective refractive index for photon paths: n = sqrt((1+eps)/(1-eps))
+                # Weak-field limit: n ≈ 1 + eps
+                u = eps
                 f_num = max(1e-6, 1.0 - u)
                 f_den = 1.0 + u
-                n_val = (f_den ** 3) / f_num
-                dn_du = (3.0 * (f_den ** 2) * f_num + (f_den ** 3)) / (f_num ** 2)
-                dn = dn_du / 4.0  # = 0.25 × dn_du
+                n_val = math.sqrt(f_den / f_num)
+                # dn/du for gradient
+                dn_du = 0.5 * (f_den ** -0.5) * (f_num ** -1) + 0.5 * (f_den ** 0.5) * (f_num ** -2)
+                dn = dn_du
                 return n_val, dn * ex, dn * ey
             raise ValueError(f"Unknown model '{model}'")
 
@@ -270,17 +275,17 @@ class BCCGREmergenceSim:
         for b in impact_params:
             b_grid = max(14.0, min(32.0, float(b)))
             rs_grid = 0.05
-            tr = self.trace_photon_ray(impact_b=b_grid, model=model, r_s=rs_grid, x_span=96.0, ds=0.4)
-            # Report both exact ray-traced ratio and scaled physical deflection for caller's (r_s, b)
-            scale = (self.r_s / b) / (rs_grid / b_grid)
+            tr = self.trace_photon_ray(impact_b=b_grid, model=model, r_s=0.05, x_span=96.0, ds=0.4)
+            # In weak field (r_s/b << 1), ratio is independent of r_s scaling
+            # Just use the computed ratio from the ray trace
             rows.append({
                 "b": b,
                 "model": model,
-                "newton_rad": round(tr["newton_rad"] * scale, 6),
-                "bcc_rad": round(tr["bcc_rad"] * scale, 6),
-                "einstein_rad": round(tr["einstein_rad"] * scale, 6),
+                "newton_rad": round(tr["newton_rad"], 6),
+                "bcc_rad": round(tr["bcc_rad"], 6),
+                "einstein_rad": round(tr["einstein_rad"], 6),
                 "ratio_to_newton": tr["ratio_to_newton"],
-                "shapiro_ticks": round(tr["shapiro_ticks"] * (self.r_s / rs_grid), 3),
+                "shapiro_ticks": round(tr["shapiro_ticks"], 3),
             })
         return rows
 
@@ -310,7 +315,7 @@ class BCCGREmergenceSim:
                 # Newtonian limit: a = -∇Φ from g_00 = -(1 - 2Φ)
                 # g_00 = -(1 - ε) → ε = 2Φ → Φ = ε/2 → ∇Φ = ∇ε/2
                 # Force: a = -∇Φ = -∇ε/2 = (1/2)∇ε
-                return (ex, ey) / 2.0  # 0.5 × ∇ε
+                return g / 2.0  # 0.5 × ∇ε
             if model == "refractive":
                 c = 1.0 / (1.0 + 0.5 * eps)
                 return 0.5 * (c ** 3) * g

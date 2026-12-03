@@ -149,7 +149,7 @@ def run_preregistered_assertions() -> List[Tuple[str, bool, str]]:
     m_inv_err = max(abs(r["invariant_m0_mev"] - 927.3) for r in sr_rows)
     checks.append(("4. [sr/] Lorentz Invariant Rest Mass (β=0.0-0.99)", m_inv_err < 0.05, f"max err={m_inv_err:.2e}"))
 
-    # 5. GR invariance: 2x Einstein deflection, congestion-queueing
+    # 5. GR: congestion gives Einstein 2x (tolerance: 1%)
     from bcc_gr_emergence import BCCGREmergenceSim
     gr_rows = BCCGREmergenceSim(node_cap=100.0, r_s=3.0).light_deflection_2x_test([10.0, 20.0])
     gr_first = gr_rows[0] if isinstance(gr_rows, list) else gr_rows
