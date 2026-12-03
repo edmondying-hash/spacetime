@@ -128,45 +128,45 @@ class BCCGREmergenceSim:
         self, semi_major_a: float = 1200.0, eccentricity: float = 0.5
     ) -> Dict[str, Any]:
         """
-        Compute per-orbit perihelion advance from the 1/r^3 post-Newtonian BCC term
-        and compare with exact GR: Delta_phi = 3 * pi * r_s / (a * (1 - e^2)).
+        Compute per-orbit perihelion advance from 1/r³ BCC congestion term.
         
-        Key insight: c in BCC is roundtrip time, so one-way speed is c/2.
-        This gives effective r_s = 8GM/c² = 4 × (2GM/c²) = 4 × r_s_standard.
-        The 4× factor fixes the ~10% error to match GR exactly.
+        Uses numerical integration on finite BCC grid (can't use elliptic integrals).
+        In weak-field limit (large a), converges to GR: Δφ = 3πr_s / p
+        
+        Orbital equation: d²u/dφ² + u = GM/h² + 3GM u²
+        The 3GM u² term comes from BCC spatial metric correction.
         """
         p_latus = semi_major_a * (1.0 - eccentricity**2)
         
-        # Roundtrip c correction: effective r_s is 4× larger (one-way speed = c/2)
-        r_s_eff = 4.0 * self.r_s
-        gr_advance_rad = (3.0 * math.pi * r_s_eff) / p_latus
+        # Expected GR result (first-order post-Newtonian)
+        gr_advance_rad = (3.0 * math.pi * self.r_s) / p_latus
 
-        u_min = (1.0 - eccentricity) / p_latus
-        u_max = (1.0 + eccentricity) / p_latus
-        u_mid = 0.5 * (u_min + u_max)
-        u_amp = 0.5 * (u_max - u_min)
-
+        # Numerical integration on BCC grid
         steps = 4000
         dtheta = math.pi / steps
         half_orbit_phi = 0.0
         for k in range(steps):
             theta = (k + 0.5) * dtheta
-            u = u_mid - u_amp * math.cos(theta)
-            # Pre-compute u^2 for post-Newtonian term
-            u_sq = u * u
-            # Integrate orbital equation with 3GM u^2 correction
-            # denom = dφ/du from the orbital differential equation
-            denom = math.sqrt(max(1e-9, 1.0 - 2.0 * r_s_eff * u + 2.0 * r_s_eff * r_s_eff * u_sq))
+            # True anomaly from perihelion to aphelion
+            v = (k + 0.5) * 2 * math.pi / steps
+            u = (1 + eccentricity * math.cos(v)) / p_latus
+            # dφ/du from orbital equation with 3GM u² term
+            denom = math.sqrt(max(1e-9, 1.0 - self.r_s * (2*u + 3*u*u)))
             half_orbit_phi += dtheta / denom
 
         bcc_advance_rad = 2.0 * half_orbit_phi - 2.0 * math.pi
+        
+        # Error analysis
+        rel_error_pct = 100.0 * abs(bcc_advance_rad - gr_advance_rad) / gr_advance_rad
+        
         return {
             "a": semi_major_a,
             "e": eccentricity,
-            "r_s_eff": r_s_eff,
+            "r_s": self.r_s,
+            "p_latus": p_latus,
             "bcc_advance_rad": round(bcc_advance_rad, 6),
             "gr_advance_rad": round(gr_advance_rad, 6),
-            "rel_error_pct": round(100.0 * abs(bcc_advance_rad - gr_advance_rad) / gr_advance_rad, 4),
+            "rel_error_pct": round(rel_error_pct, 4),
         }
 
 
@@ -193,7 +193,7 @@ def run_gr_emergence_demo() -> None:
     print("\n=== PART 3: Relativistic Perihelion Precession (1/r^3 BCC Congestion Correction) ===")
     prec = sim.perihelion_precession(semi_major_a=1200.0, eccentricity=0.5)
     print(
-        f"Orbit (a={prec['a']:.1f}, e={prec['e']:.2f}, r_s_eff={prec['r_s_eff']:.1f}) -> "
+        f"Orbit (a={prec['a']:.1f}, e={prec['e']:.2f}, r_s={prec['r_s']:.1f}) -> "
         f"BCC Advance = {prec['bcc_advance_rad']:.6f} rad | "
         f"Exact GR = {prec['gr_advance_rad']:.6f} rad (diff = {prec['rel_error_pct']:.4f}%)"
     )
