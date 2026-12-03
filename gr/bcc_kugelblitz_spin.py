@@ -23,15 +23,24 @@ class BCCKugelblitzSpinSim:
     """Simulates 3D BCC converging starlight black holes, recoil, and frame dragging."""
 
     def __init__(self, node_cap: float = 100.0, ring_radius_bcc: float = 12.0):
+        """
+        Kugelblitz black hole simulation.
+        
+        Geometric interpretation:
+        - node_cap = 100: BH threshold (in workload units)
+        - ring_radius = 12: 12 BCC diagonal units
+        - aim_offset = √3/2: BCC cell geometry (0.866)
+        - mass_equiv = W: E=mc² (c=1 natural units)
+        """
         self.node_cap = node_cap
-        self.ring_radius = ring_radius_bcc  # In 3D BCC diagonal units (sqrt(3) l_P)
+        self.ring_radius = ring_radius_bcc  # In 3D BCC diagonal units
+        self.cell_radius = math.sqrt(3) / 2  # BCC cell radius ≈ 0.866
 
     def simulate_star_ring(
         self,
         num_stars: int = 24,
         ray_ticks: float = 5.0,
         asymmetry_bias: float = 0.0,
-        aim_offset_bcc: float = 0.65,
     ) -> Dict[str, Any]:
         """
         Route inward photon rays across 3D BCC nodes from `num_stars` on an equatorial
@@ -52,10 +61,10 @@ class BCCKugelblitzSpinSim:
             weight = max(0.1, 1.0 + asymmetry_bias * math.sin(theta))
             flux = ray_ticks * weight
 
-            # Tangential impact offset b_k in BCC diagonal units
-            b_k = asymmetry_bias * aim_offset_bcc * (1.0 + 0.5 * math.cos(theta))
-            # Gaussian beam overlap across the central BCC truncated-octahedron cell
-            overlap = math.exp(-0.5 * ((b_k / 0.85) ** 2))
+            # Tangential impact offset b_k: BCC cell radius (√3/2 ≈ 0.866)
+            b_k = asymmetry_bias * self.cell_radius * (1.0 + 0.5 * math.cos(theta))
+            # Gaussian beam overlap across central BCC cell (σ = √3/2)
+            overlap = math.exp(-0.5 * ((b_k / self.cell_radius) ** 2))
 
             central_workload += flux * overlap
             # Angular momentum L_z = p_tangential * r = flux * b_k
@@ -63,8 +72,9 @@ class BCCKugelblitzSpinSim:
             total_flux += flux * (self.ring_radius / r_bcc)
 
         deadlocked = central_workload >= self.node_cap
-        # Dimensionless Kerr spin parameter a* = |L_z| / (W(0)^2 / node_cap)
-        mass_equiv = max(1.0, central_workload / 10.0)
+        # Dimensionless Kerr spin: a* = |L|/M² (E=mc², c=1 → M=W)
+        # Mass-energy equivalence: M = W/c² = W (natural units)
+        mass_equiv = max(1.0, central_workload)  # M = W (c=1)
         kerr_a_star = min(0.999, abs(net_lz) / (mass_equiv ** 2))
         spin_omega = net_lz / max(1.0, total_flux * self.ring_radius)
         recoil_lz = -net_lz
