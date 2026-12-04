@@ -1,0 +1,28 @@
+{
+  "target": "glueball-26-factor-test",
+  "script": "bcc/bcc_glueball_26_factor_test.py",
+  "from_target_I": {
+    "sigma_sqrt_lattice": 0.6437,
+    "sigma_sqrt_bcc_mev": 683.5,
+    "m_0pp_lattice": 3.7413,
+    "ratio": 5.81,
+    "m_0pp_bcc_mev": 3973.0
+  },
+  "glueball_candidates": {
+    "f_0(1500)": 1505,
+    "f_0(1710)": 1723
+  },
+  "test_26x": {
+    "m_26x": 152.8,
+    "m_26x_v2": 152.8,
+    "m_sqrt26": 779.1
+  },
+  "test_6x": {
+    "string_per_lattice": 1062,
+    "glueball_per_lattice": 428,
+    "ratio_string_glueball": 2.48,
+    "sqrt_6": 2.45,
+    "alternative_26_10_5": 2.48
+  },
+  "conclusion": "26\u00d7 renormalization does NOT apply to glueballs. Ratio string/glueball = 2.48 \u2248 sqrt(6). Matter sector uses 26\u00d7, gauge sector uses ~sqrt(6)\u00d7. Open: derive sqrt(6) from BCC geometry."
+}

@@ -1,0 +1,116 @@
+{
+  "target": "D1-AnchorB",
+  "script": "bcc/bcc_baryon_anchor_b.py",
+  "anchor": {
+    "method": "nucleon mass",
+    "nucleon_mev": 938.9,
+    "kappa_B": 7.4938,
+    "kappa_meson": 5.0,
+    "ratio_kappaB_to_meson": 1.499
+  },
+  "rows": [
+    {
+      "name": "N",
+      "flavor": "lll",
+      "J": "1/2",
+      "L_J": 2.912,
+      "B_ticks": 46.67,
+      "total_ticks": 125.29,
+      "pdg_mev": 938.9,
+      "kappa_B_mev": 938.9,
+      "diff_mev": 0.0,
+      "diff_pct": 0.0
+    },
+    {
+      "name": "Delta",
+      "flavor": "lll",
+      "J": "3/2",
+      "L_J": 4.6557,
+      "B_ticks": 46.67,
+      "total_ticks": 172.37,
+      "pdg_mev": 1232.0,
+      "kappa_B_mev": 1291.7,
+      "diff_mev": 59.7,
+      "diff_pct": 4.85
+    },
+    {
+      "name": "Lambda",
+      "flavor": "lls",
+      "J": "1/2",
+      "L_J": 2.98,
+      "B_ticks": 55.36,
+      "total_ticks": 135.82,
+      "pdg_mev": 1116.0,
+      "kappa_B_mev": 1017.8,
+      "diff_mev": -98.2,
+      "diff_pct": -8.8
+    },
+    {
+      "name": "Sigma",
+      "flavor": "lls",
+      "J": "1/2",
+      "L_J": 2.98,
+      "B_ticks": 55.36,
+      "total_ticks": 135.82,
+      "pdg_mev": 1189.0,
+      "kappa_B_mev": 1017.8,
+      "diff_mev": -171.2,
+      "diff_pct": -14.4
+    },
+    {
+      "name": "Xi",
+      "flavor": "lss",
+      "J": "1/2",
+      "L_J": 2.98,
+      "B_ticks": 64.06,
+      "total_ticks": 144.52,
+      "pdg_mev": 1315.0,
+      "kappa_B_mev": 1083.0,
+      "diff_mev": -232.0,
+      "diff_pct": -17.64
+    },
+    {
+      "name": "SigmaStar",
+      "flavor": "lls",
+      "J": "3/2",
+      "L_J": 4.648,
+      "B_ticks": 55.36,
+      "total_ticks": 180.86,
+      "pdg_mev": 1385.0,
+      "kappa_B_mev": 1355.3,
+      "diff_mev": -29.7,
+      "diff_pct": -2.14
+    },
+    {
+      "name": "XiStar",
+      "flavor": "lss",
+      "J": "3/2",
+      "L_J": 4.624,
+      "B_ticks": 64.06,
+      "total_ticks": 188.9,
+      "pdg_mev": 1530.0,
+      "kappa_B_mev": 1415.6,
+      "diff_mev": -114.4,
+      "diff_pct": -7.48
+    },
+    {
+      "name": "Omega",
+      "flavor": "sss",
+      "J": "3/2",
+      "L_J": 4.652,
+      "B_ticks": 72.75,
+      "total_ticks": 198.35,
+      "pdg_mev": 1672.0,
+      "kappa_B_mev": 1486.4,
+      "diff_mev": -185.6,
+      "diff_pct": -11.1
+    }
+  ],
+  "summary": {
+    "max_deviation_pct": 17.64,
+    "mean_abs_deviation_pct": 8.3,
+    "baryons_within_10pct": 5,
+    "baryons_within_5pct": 3
+  },
+  "conclusion": "Anchor B kappa_B = 7.4938 MeV/tick reproduces the nucleon exactly by construction. Max deviation among 8 baryons is 17.6%. Comparison: meson sector kappa = 5.0 MeV/tick."
+}

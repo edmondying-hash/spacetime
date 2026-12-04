@@ -1,0 +1,41 @@
+{
+  "test": "pell_equation_connection",
+  "equation": "x\u00b2 - 7y\u00b2 = 1",
+  "fundamental_solution": [
+    8,
+    3
+  ],
+  "bcc_connection": {
+    "matches": true,
+    "coordination": 8,
+    "spatial_dims": 3
+  },
+  "solutions": [
+    [
+      8,
+      3,
+      2.6666666666666665
+    ],
+    [
+      127,
+      48,
+      2.6458333333333335
+    ],
+    [
+      32257,
+      12192,
+      2.645751312335958
+    ],
+    [
+      2081028097,
+      786554688,
+      2.6457513110645907
+    ],
+    [
+      8661355881006882817,
+      3273684811110137472,
+      2.6457513110645907
+    ]
+  ],
+  "conclusion": "BCC 8-diagonal geometry from Pell's fundamental solution (8, 3). Gauge scale \u221a7 from Pell's equation. PSL(2,7) \u2245 PSL(3,2) of order 168 underlies SU(2)/SU(3) unification."
+}

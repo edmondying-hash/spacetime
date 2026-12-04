@@ -1,0 +1,393 @@
+{
+  "target": "F1-BaseDeficit",
+  "script": "bcc/bcc_f1_base_deficit.py",
+  "kappa": 7.494,
+  "baseline": {
+    "max_deviation_pct": 17.64
+  },
+  "formulations": {
+    "uniform": {
+      "type": "uniform",
+      "W_BASE": 13,
+      "rows": [
+        {
+          "name": "N",
+          "flavor": "lll",
+          "J": "1/2",
+          "L_J": 2.912,
+          "B_ticks": 46.67,
+          "pdg_mev": 938.9,
+          "base_deficit_ticks": 13,
+          "fitted_mev": 1036.4,
+          "diff_pct": 10.38
+        },
+        {
+          "name": "Delta",
+          "flavor": "lll",
+          "J": "3/2",
+          "L_J": 4.6557,
+          "B_ticks": 46.67,
+          "pdg_mev": 1232.0,
+          "base_deficit_ticks": 13,
+          "fitted_mev": 1389.2,
+          "diff_pct": 12.76
+        },
+        {
+          "name": "Lambda",
+          "flavor": "lls",
+          "J": "1/2",
+          "L_J": 2.98,
+          "B_ticks": 55.36,
+          "pdg_mev": 1116.0,
+          "base_deficit_ticks": 13,
+          "fitted_mev": 1115.3,
+          "diff_pct": -0.07
+        },
+        {
+          "name": "Sigma",
+          "flavor": "lls",
+          "J": "1/2",
+          "L_J": 2.98,
+          "B_ticks": 55.36,
+          "pdg_mev": 1189.0,
+          "base_deficit_ticks": 13,
+          "fitted_mev": 1115.3,
+          "diff_pct": -6.2
+        },
+        {
+          "name": "Xi",
+          "flavor": "lss",
+          "J": "1/2",
+          "L_J": 2.98,
+          "B_ticks": 64.06,
+          "pdg_mev": 1315.0,
+          "base_deficit_ticks": 13,
+          "fitted_mev": 1180.5,
+          "diff_pct": -10.23
+        },
+        {
+          "name": "SigmaStar",
+          "flavor": "lls",
+          "J": "3/2",
+          "L_J": 4.648,
+          "B_ticks": 55.36,
+          "pdg_mev": 1385.0,
+          "base_deficit_ticks": 13,
+          "fitted_mev": 1452.8,
+          "diff_pct": 4.89
+        },
+        {
+          "name": "XiStar",
+          "flavor": "lss",
+          "J": "3/2",
+          "L_J": 4.624,
+          "B_ticks": 64.06,
+          "pdg_mev": 1530.0,
+          "base_deficit_ticks": 13,
+          "fitted_mev": 1513.1,
+          "diff_pct": -1.1
+        },
+        {
+          "name": "Omega",
+          "flavor": "sss",
+          "J": "3/2",
+          "L_J": 4.652,
+          "B_ticks": 72.75,
+          "pdg_mev": 1672.0,
+          "base_deficit_ticks": 13,
+          "fitted_mev": 1583.9,
+          "diff_pct": -5.27
+        }
+      ]
+    },
+    "topology": {
+      "type": "topology",
+      "alpha": 9,
+      "rows": [
+        {
+          "name": "N",
+          "flavor": "lll",
+          "J": "1/2",
+          "L_J": 2.912,
+          "B_ticks": 46.67,
+          "pdg_mev": 938.9,
+          "alpha": 9,
+          "fitted_mev": 1004.4,
+          "diff_pct": 6.98
+        },
+        {
+          "name": "Delta",
+          "flavor": "lll",
+          "J": "3/2",
+          "L_J": 4.6557,
+          "B_ticks": 46.67,
+          "pdg_mev": 1232.0,
+          "alpha": 9,
+          "fitted_mev": 1396.4,
+          "diff_pct": 13.35
+        },
+        {
+          "name": "Lambda",
+          "flavor": "lls",
+          "J": "1/2",
+          "L_J": 2.98,
+          "B_ticks": 55.36,
+          "pdg_mev": 1116.0,
+          "alpha": 9,
+          "fitted_mev": 1084.8,
+          "diff_pct": -2.79
+        },
+        {
+          "name": "Sigma",
+          "flavor": "lls",
+          "J": "1/2",
+          "L_J": 2.98,
+          "B_ticks": 55.36,
+          "pdg_mev": 1189.0,
+          "alpha": 9,
+          "fitted_mev": 1084.8,
+          "diff_pct": -8.76
+        },
+        {
+          "name": "Xi",
+          "flavor": "lss",
+          "J": "1/2",
+          "L_J": 2.98,
+          "B_ticks": 64.06,
+          "pdg_mev": 1315.0,
+          "alpha": 9,
+          "fitted_mev": 1150.0,
+          "diff_pct": -12.55
+        },
+        {
+          "name": "SigmaStar",
+          "flavor": "lls",
+          "J": "3/2",
+          "L_J": 4.648,
+          "B_ticks": 55.36,
+          "pdg_mev": 1385.0,
+          "alpha": 9,
+          "fitted_mev": 1459.8,
+          "diff_pct": 5.4
+        },
+        {
+          "name": "XiStar",
+          "flavor": "lss",
+          "J": "3/2",
+          "L_J": 4.624,
+          "B_ticks": 64.06,
+          "pdg_mev": 1530.0,
+          "alpha": 9,
+          "fitted_mev": 1519.6,
+          "diff_pct": -0.68
+        },
+        {
+          "name": "Omega",
+          "flavor": "sss",
+          "J": "3/2",
+          "L_J": 4.652,
+          "B_ticks": 72.75,
+          "pdg_mev": 1672.0,
+          "alpha": 9,
+          "fitted_mev": 1591.1,
+          "diff_pct": -4.84
+        }
+      ]
+    },
+    "flavor": {
+      "type": "flavor",
+      "beta": 0.24,
+      "rows": [
+        {
+          "name": "N",
+          "flavor": "lll",
+          "J": "1/2",
+          "L_J": 2.912,
+          "B_ticks": 46.67,
+          "pdg_mev": 938.9,
+          "beta": 0.24,
+          "fitted_mev": 1022.9,
+          "diff_pct": 8.95
+        },
+        {
+          "name": "Delta",
+          "flavor": "lll",
+          "J": "3/2",
+          "L_J": 4.6557,
+          "B_ticks": 46.67,
+          "pdg_mev": 1232.0,
+          "beta": 0.24,
+          "fitted_mev": 1375.7,
+          "diff_pct": 11.66
+        },
+        {
+          "name": "Lambda",
+          "flavor": "lls",
+          "J": "1/2",
+          "L_J": 2.98,
+          "B_ticks": 55.36,
+          "pdg_mev": 1116.0,
+          "beta": 0.24,
+          "fitted_mev": 1117.4,
+          "diff_pct": 0.13
+        },
+        {
+          "name": "Sigma",
+          "flavor": "lls",
+          "J": "1/2",
+          "L_J": 2.98,
+          "B_ticks": 55.36,
+          "pdg_mev": 1189.0,
+          "beta": 0.24,
+          "fitted_mev": 1117.4,
+          "diff_pct": -6.02
+        },
+        {
+          "name": "Xi",
+          "flavor": "lss",
+          "J": "1/2",
+          "L_J": 2.98,
+          "B_ticks": 64.06,
+          "pdg_mev": 1315.0,
+          "beta": 0.24,
+          "fitted_mev": 1198.2,
+          "diff_pct": -8.88
+        },
+        {
+          "name": "SigmaStar",
+          "flavor": "lls",
+          "J": "3/2",
+          "L_J": 4.648,
+          "B_ticks": 55.36,
+          "pdg_mev": 1385.0,
+          "beta": 0.24,
+          "fitted_mev": 1454.9,
+          "diff_pct": 5.05
+        },
+        {
+          "name": "XiStar",
+          "flavor": "lss",
+          "J": "3/2",
+          "L_J": 4.624,
+          "B_ticks": 64.06,
+          "pdg_mev": 1530.0,
+          "beta": 0.24,
+          "fitted_mev": 1530.9,
+          "diff_pct": 0.06
+        },
+        {
+          "name": "Omega",
+          "flavor": "sss",
+          "J": "3/2",
+          "L_J": 4.652,
+          "B_ticks": 72.75,
+          "pdg_mev": 1672.0,
+          "beta": 0.24,
+          "fitted_mev": 1617.3,
+          "diff_pct": -3.27
+        }
+      ]
+    },
+    "topology_j": {
+      "type": "topology_j",
+      "W_BASE": 17,
+      "rows": [
+        {
+          "name": "N",
+          "flavor": "lll",
+          "J": "1/2",
+          "L_J": 2.912,
+          "B_ticks": 46.67,
+          "pdg_mev": 938.9,
+          "base_deficit_ticks": 17,
+          "fitted_mev": 1066.4,
+          "diff_pct": 13.57
+        },
+        {
+          "name": "Delta",
+          "flavor": "lll",
+          "J": "3/2",
+          "L_J": 4.6557,
+          "B_ticks": 46.67,
+          "pdg_mev": 1232.0,
+          "base_deficit_ticks": 0,
+          "fitted_mev": 1291.8,
+          "diff_pct": 4.85
+        },
+        {
+          "name": "Lambda",
+          "flavor": "lls",
+          "J": "1/2",
+          "L_J": 2.98,
+          "B_ticks": 55.36,
+          "pdg_mev": 1116.0,
+          "base_deficit_ticks": 17,
+          "fitted_mev": 1145.2,
+          "diff_pct": 2.62
+        },
+        {
+          "name": "Sigma",
+          "flavor": "lls",
+          "J": "1/2",
+          "L_J": 2.98,
+          "B_ticks": 55.36,
+          "pdg_mev": 1189.0,
+          "base_deficit_ticks": 17,
+          "fitted_mev": 1145.2,
+          "diff_pct": -3.68
+        },
+        {
+          "name": "Xi",
+          "flavor": "lss",
+          "J": "1/2",
+          "L_J": 2.98,
+          "B_ticks": 64.06,
+          "pdg_mev": 1315.0,
+          "base_deficit_ticks": 17,
+          "fitted_mev": 1210.4,
+          "diff_pct": -7.95
+        },
+        {
+          "name": "SigmaStar",
+          "flavor": "lls",
+          "J": "3/2",
+          "L_J": 4.648,
+          "B_ticks": 55.36,
+          "pdg_mev": 1385.0,
+          "base_deficit_ticks": 0,
+          "fitted_mev": 1355.3,
+          "diff_pct": -2.14
+        },
+        {
+          "name": "XiStar",
+          "flavor": "lss",
+          "J": "3/2",
+          "L_J": 4.624,
+          "B_ticks": 64.06,
+          "pdg_mev": 1530.0,
+          "base_deficit_ticks": 0,
+          "fitted_mev": 1415.7,
+          "diff_pct": -7.47
+        },
+        {
+          "name": "Omega",
+          "flavor": "sss",
+          "J": "3/2",
+          "L_J": 4.652,
+          "B_ticks": 72.75,
+          "pdg_mev": 1672.0,
+          "base_deficit_ticks": 0,
+          "fitted_mev": 1486.5,
+          "diff_pct": -11.1
+        }
+      ]
+    }
+  },
+  "best": "topology_j",
+  "non_nucleon_stats": {
+    "max_deviation_pct": 11.1,
+    "mean_deviation_pct": 5.69
+  },
+  "f1_insight": "The F1 base-deficit is NOT uniform: it scales with strangeness for J=1/2 baryons, but the opposite for J=3/2. The D3 'equal-L/3' congestion attribution over-supplies s-heavy J=3/2 states while under-supplying J=1/2. The correct attribution needs: (1) diquark binding correction for J=1/2 (bound quarks carry less routing demand), (2) flavor-dependent sojourn times (strange quarks are slower, increasing congestion). This is the F1 'congestion attribution' problem \u2014 the base-deficit term must be derived from the full redraw() dynamics, not fitted ad hoc.",
+  "conclusion": "Best simple formulation: topology_j (max deviation excl. nucleon: 11.1%). The residual pattern reveals the F1 dynamics problem."
+}

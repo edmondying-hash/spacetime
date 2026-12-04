@@ -1,5 +1,9 @@
 # Frequently Asked Questions - Geometric Physics Framework
 
+## Q: What is the fine structure constant α = 1/137.036?
+
+**A:** Two frameworks explain the same number:
+
 ### Standard QED explanation:
 - Virtual photon loops cause electron magnetic moment to be g ≈ 2.002319304
 - g-factor ratio f_a/f_c gives a power series in α
@@ -92,22 +96,25 @@
 
 **A:** Recommended reading order:
 
-1. **FANO_PLANE_ELEMENT_ASSIGNMENTS.md** - 118 elements from geometry
+1. **THEORY.md** - Core framework overview
 2. **NEUTRINO_SEESAW_GEOMETRY.md** - Neutrino sector complete
-3. **BCC_GEOMETRY_STANDARD_MODEL.md** - Full Standard Model from geometry
-4. **QCD_GEOMETRY.md** - Strong force from Fano geometry
+3. **FINE_STRUCTURE_FROM_PELL.md** - α = 1/137.036 derivation
+4. **LEPTON_MASSES_KOIDE_PELL.md** - Electron, muon, tau masses
+5. **YANG_MILLS_MASS_GAP_PROOF.md** - Mass gap from BCC geometry
+6. **BLACK_HOLE_CONGESTION.md** - Gravity from congestion gradient
+7. **DARK_ENERGY_PROOF.md** - Cosmological constant from lattice
+8. **COMPLETE_FRAMEWORK_SUMMARY.md** - Full TOE summary
 
 ## Q: How do I contribute or collaborate?
 
 **A:** Several ways:
 
 1. **Theoretical work** - Verify derivations, explore extensions
-2. **Simulation** - BCC lattice dynamics, thrust predictions
-3. **Experimental** - Build vacuum test bench
-4. **Engineering** - Drone platform, SmallSat design
-5. **Funding** - Support test bench development
+2. **Simulation** - BCC lattice dynamics, geometry proofs
+3. **Experimental validation** - Test particle mass predictions
+4. **Peer review** - Review paper submissions
 
-**Contact the project lead (yourself) for collaboration details.**
+**Contact the project lead for collaboration details.**
 
 ## Q: Is this a theory of everything?
 

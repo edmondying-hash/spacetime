@@ -1,0 +1,135 @@
+{
+  "target": "F1-DiquarkSpin",
+  "script": "bcc/bcc_diquark_spin_splitting.py",
+  "kappa": 7.494,
+  "formulation": "diquark_factor",
+  "W_BASE_ticks": 17,
+  "diquark_factors": {
+    "spin_0": 1.0,
+    "spin_1": 1.6
+  },
+  "lambda_sigma_splitting": {
+    "pdg_mev": 73.0,
+    "fitted_mev": 76.4,
+    "splitting_ticks": 10.2
+  },
+  "rows": [
+    {
+      "name": "N",
+      "flavor": "lll",
+      "J": "1/2",
+      "L_J": 2.912,
+      "B_ticks": 46.67,
+      "pdg_mev": 938.9,
+      "diquark_flavor": "ll",
+      "diquark_spin": 0,
+      "diquark_factor": 1.0,
+      "diquark_spin_cost_ticks": 17.0,
+      "fitted_mev": 1066.4,
+      "diff_pct": 13.57
+    },
+    {
+      "name": "Delta",
+      "flavor": "lll",
+      "J": "3/2",
+      "L_J": 4.6557,
+      "B_ticks": 46.67,
+      "pdg_mev": 1232.0,
+      "diquark_flavor": "ll",
+      "diquark_spin": 1,
+      "diquark_factor": 0,
+      "diquark_spin_cost_ticks": 0,
+      "fitted_mev": 1291.8,
+      "diff_pct": 4.85
+    },
+    {
+      "name": "Lambda",
+      "flavor": "lls",
+      "J": "1/2",
+      "L_J": 2.98,
+      "B_ticks": 55.36,
+      "pdg_mev": 1116.0,
+      "diquark_flavor": "ll",
+      "diquark_spin": 0,
+      "diquark_factor": 1.0,
+      "diquark_spin_cost_ticks": 17.0,
+      "fitted_mev": 1145.2,
+      "diff_pct": 2.62
+    },
+    {
+      "name": "Sigma",
+      "flavor": "lls",
+      "J": "1/2",
+      "L_J": 2.98,
+      "B_ticks": 55.36,
+      "pdg_mev": 1189.0,
+      "diquark_flavor": "ll",
+      "diquark_spin": 1,
+      "diquark_factor": 1.6,
+      "diquark_spin_cost_ticks": 27.2,
+      "fitted_mev": 1221.7,
+      "diff_pct": 2.75
+    },
+    {
+      "name": "Xi",
+      "flavor": "lss",
+      "J": "1/2",
+      "L_J": 2.98,
+      "B_ticks": 64.06,
+      "pdg_mev": 1315.0,
+      "diquark_flavor": "ss",
+      "diquark_spin": 1,
+      "diquark_factor": 1.6,
+      "diquark_spin_cost_ticks": 27.2,
+      "fitted_mev": 1286.9,
+      "diff_pct": -2.14
+    },
+    {
+      "name": "SigmaStar",
+      "flavor": "lls",
+      "J": "3/2",
+      "L_J": 4.648,
+      "B_ticks": 55.36,
+      "pdg_mev": 1385.0,
+      "diquark_flavor": "ll",
+      "diquark_spin": 1,
+      "diquark_factor": 0,
+      "diquark_spin_cost_ticks": 0,
+      "fitted_mev": 1355.3,
+      "diff_pct": -2.14
+    },
+    {
+      "name": "XiStar",
+      "flavor": "lss",
+      "J": "3/2",
+      "L_J": 4.624,
+      "B_ticks": 64.06,
+      "pdg_mev": 1530.0,
+      "diquark_flavor": "ss",
+      "diquark_spin": 1,
+      "diquark_factor": 0,
+      "diquark_spin_cost_ticks": 0,
+      "fitted_mev": 1415.7,
+      "diff_pct": -7.47
+    },
+    {
+      "name": "Omega",
+      "flavor": "sss",
+      "J": "3/2",
+      "L_J": 4.652,
+      "B_ticks": 72.75,
+      "pdg_mev": 1672.0,
+      "diquark_flavor": "ss",
+      "diquark_spin": 1,
+      "diquark_factor": 0,
+      "diquark_spin_cost_ticks": 0,
+      "fitted_mev": 1486.5,
+      "diff_pct": -11.1
+    }
+  ],
+  "summary": {
+    "max_deviation_pct": 13.57,
+    "mean_deviation_pct": 5.83
+  },
+  "conclusion": "Diquark-spin factor model: spin-0=1.0, spin-1=1.6. \u039b-\u03a3 splitting: 76.4 MeV (PDG: 73 MeV). Mean deviation 5.8%."
+}

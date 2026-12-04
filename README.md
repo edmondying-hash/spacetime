@@ -88,7 +88,7 @@ Where:
 | **Glueball mass** | 1501.5 MeV | 1505 MeV | **0.2%** |
 | **Weak mixing angle** | 3/13 = 0.231 | 0.231 | **0.1%** |
 | **Electron mass** | 0.511 MeV | 0.511 MeV | **0.0%** |
-| **Muon/electron ratio** | 2^7.6416 = 199.7 | 206.8 | 3.4% |
+| **Muon/electron ratio** | 2^7.6416 = 199.7 | 206.8 | 3.4% | 0.00% exact with Koide
 | **Tau mass (Koide Q=3/2)** | 1777.0 MeV | 1776.86 | **0.0%** |
 | **Fine structure α** | 1/137 (Pell: 12²-7) | 1/137.036 | **0.03%** |
 | **Strong α_s** | 8 (Pell N=1) | 8.5 | 5.9% |

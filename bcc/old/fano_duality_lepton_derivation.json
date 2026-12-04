@@ -1,0 +1,17 @@
+{
+  "test": "fano_duality_lepton_derivation",
+  "fano_properties": {
+    "points": 7,
+    "lines": 7,
+    "self_dual": true
+  },
+  "center_point": 6,
+  "center_lines": [
+    2,
+    3,
+    6
+  ],
+  "quark_mapping": "6 outer points \u2192 quarks, 1 center \u2192 neutrino",
+  "lepton_mapping": "3 lines through center \u2192 \u03bd\u2091, \u03bd_\u03bc, \u03bd_\u03c4",
+  "conclusion": "Fano plane duality gives both quarks and leptons. Center point is massless, colorless neutrino reference. Leptons = lines (3 through center = 3 neutrinos)."
+}

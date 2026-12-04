@@ -1,0 +1,15 @@
+{
+  "test": "higgs_center_geometry",
+  "higgs_properties": {
+    "mass_gev": 125.25,
+    "vev_gev": 246.0,
+    "spin": 0
+  },
+  "fano_mapping": {
+    "center_point": "Higgs boson",
+    "lines_through_center": "W/Z bosons + massive fermions",
+    "coupling_mechanism": "Mass = g_f \u00d7 VEV"
+  },
+  "top_coupling": 0.7032520325203252,
+  "conclusion": "Higgs boson = Fano center point. Mass from coupling to center. Top quark strongest coupling (g_t = 0.7). Higgs decay \u221d (mass)\u00b2 matches experiment!"
+}

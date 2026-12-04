@@ -1,0 +1,37 @@
+{
+  "target": "D1-decompose-coarse-graining",
+  "script": "bcc/bcc_decompose_coarse_graining.py",
+  "factors": {
+    "3d_vs_4d": 1.55,
+    "bcc_geometry": {
+      "coordination_ratio": 1.333,
+      "distance_ratio": 1.732,
+      "factor": 2.309,
+      "factor_v2": 2.0
+    },
+    "quantum_fluctuations": {
+      "smearing_factor": 11.0,
+      "l\u00fcscher_correction": 0.158,
+      "factor_estimate": 1.16
+    },
+    "correlation_length": {
+      "xi_lattice": 0.267,
+      "measurement_distance": 4,
+      "n_correlation_lengths": 15.0,
+      "coarse_graining_per_xi": 3.7
+    },
+    "link_energy": {
+      "string_link_energy": 1061.8,
+      "meson_link_energy": 5.0,
+      "baryon_link_energy": 198.0,
+      "string/meson": 212.4,
+      "string/baryon": 5.36
+    }
+  },
+  "reconstruction": {
+    "product_v1": 13.3,
+    "target": 212,
+    "ratio": 0.06
+  },
+  "key_insight": "Link weight analysis: baryon link = 198 MeV, string link = 1062 MeV. Baryon kappa = 7.494 MeV/tick, so 1 effective link = 26 ticks. This is the coarse-graining: the 'link' in hadron physics is 26\u00d7 longer than Planck tick. The string link is 142\u00d7 longer than baryon link."
+}

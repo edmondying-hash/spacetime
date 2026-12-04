@@ -1,0 +1,51 @@
+{
+  "target": 26.4,
+  "script": "bcc/bcc_derive_26_factor.py",
+  "geometric_factors": {
+    "5_squared": 25,
+    "3_cubed": 27,
+    "26_exact": 26,
+    "sqrt_8_cubed": 22.627416997969522,
+    "sqrt_5_cubed": 11.180339887498949,
+    "4pi_x_2": 25.132741228718345,
+    "e_cubed": 20.085536923187664,
+    "13_x_2": 26
+  },
+  "bcc_structure": {
+    "octahedral": {
+      "faces": 8,
+      "vertices": 6,
+      "edges": 12,
+      "total": 26
+    },
+    "bcc_neighbors": {
+      "nearest": 8,
+      "next_nearest": 6,
+      "third_nearest": 12,
+      "sum_first_3": 26
+    }
+  },
+  "f1_parameters": {
+    "parameters": {
+      "W_BASE": 17,
+      "spin_factor": 1.6,
+      "J32_strange": 8
+    },
+    "combinations": {
+      "w_base + 8 + 1": 26,
+      "w_base + spin_1": 18,
+      "3_w_base": 51,
+      "2_w_base + 32": 42,
+      "w_base + 8 + spin_factor": 26.6
+    }
+  },
+  "link_energy": {
+    "string_energy_440": 440,
+    "string_energy_684": 684,
+    "link_in_model": 198,
+    "ratio_198_440": 0.45,
+    "ratio_198_684": 0.289
+  },
+  "best_match": "BCC 3-shell neighbors = 26 (8 + 6 + 12)",
+  "physical_meaning": "The 'link' in hadron physics spans 3 coordination shells of the BCC lattice. 26 Planck ticks = 1 effective hadronic link. This is the coarse-graining from Planck to hadronic scale."
+}

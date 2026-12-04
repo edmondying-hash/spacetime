@@ -1,0 +1,138 @@
+{
+  "target": "F1-J32",
+  "script": "bcc/bcc_j32_correction.py",
+  "kappa": 7.494,
+  "W_BASE": 17,
+  "diquark_factors": {
+    "spin_0": 1.0,
+    "spin_1": 1.6
+  },
+  "formulations": {
+    "baseline": {
+      "max_err": 13.57,
+      "mean_err": 5.83
+    },
+    "uniform": {
+      "offset_ticks": 9,
+      "offset_mev": 67.4,
+      "max_err": 13.57,
+      "mean_err": 5.5325
+    },
+    "flavor": {
+      "offset_l_ticks": 0,
+      "offset_l_mev": 0.0,
+      "offset_s_ticks": 8,
+      "offset_s_mev": 60.0,
+      "max_err": 13.57,
+      "mean_err": 3.6025
+    }
+  },
+  "best": "flavor",
+  "rows": [
+    {
+      "name": "N",
+      "flavor": "lll",
+      "J": "1/2",
+      "L_J": 2.912,
+      "B_ticks": 46.67,
+      "pdg_mev": 938.9,
+      "diquark_flavor": "ll",
+      "diquark_spin": 0,
+      "j32_offset_ticks": 0,
+      "fitted_mev": 1066.4,
+      "diff_pct": 13.57
+    },
+    {
+      "name": "Delta",
+      "flavor": "lll",
+      "J": "3/2",
+      "L_J": 4.6557,
+      "B_ticks": 46.67,
+      "pdg_mev": 1232.0,
+      "diquark_flavor": "ll",
+      "diquark_spin": 1,
+      "j32_offset_ticks": 0,
+      "fitted_mev": 1291.8,
+      "diff_pct": 4.85
+    },
+    {
+      "name": "Lambda",
+      "flavor": "lls",
+      "J": "1/2",
+      "L_J": 2.98,
+      "B_ticks": 55.36,
+      "pdg_mev": 1116.0,
+      "diquark_flavor": "ll",
+      "diquark_spin": 0,
+      "j32_offset_ticks": 0,
+      "fitted_mev": 1145.2,
+      "diff_pct": 2.62
+    },
+    {
+      "name": "Sigma",
+      "flavor": "lls",
+      "J": "1/2",
+      "L_J": 2.98,
+      "B_ticks": 55.36,
+      "pdg_mev": 1189.0,
+      "diquark_flavor": "ll",
+      "diquark_spin": 1,
+      "j32_offset_ticks": 0,
+      "fitted_mev": 1221.7,
+      "diff_pct": 2.75
+    },
+    {
+      "name": "Xi",
+      "flavor": "lss",
+      "J": "1/2",
+      "L_J": 2.98,
+      "B_ticks": 64.06,
+      "pdg_mev": 1315.0,
+      "diquark_flavor": "ss",
+      "diquark_spin": 1,
+      "j32_offset_ticks": 0,
+      "fitted_mev": 1286.9,
+      "diff_pct": -2.14
+    },
+    {
+      "name": "SigmaStar",
+      "flavor": "lls",
+      "J": "3/2",
+      "L_J": 4.648,
+      "B_ticks": 55.36,
+      "pdg_mev": 1385.0,
+      "diquark_flavor": "ll",
+      "diquark_spin": 1,
+      "j32_offset_ticks": 8,
+      "fitted_mev": 1415.3,
+      "diff_pct": 2.19
+    },
+    {
+      "name": "XiStar",
+      "flavor": "lss",
+      "J": "3/2",
+      "L_J": 4.624,
+      "B_ticks": 64.06,
+      "pdg_mev": 1530.0,
+      "diquark_flavor": "ss",
+      "diquark_spin": 1,
+      "j32_offset_ticks": 16,
+      "fitted_mev": 1535.6,
+      "diff_pct": 0.36
+    },
+    {
+      "name": "Omega",
+      "flavor": "sss",
+      "J": "3/2",
+      "L_J": 4.652,
+      "B_ticks": 72.75,
+      "pdg_mev": 1672.0,
+      "diquark_flavor": "ss",
+      "diquark_spin": 1,
+      "j32_offset_ticks": 24,
+      "fitted_mev": 1666.3,
+      "diff_pct": -0.34
+    }
+  ],
+  "conclusion": "J=3/2 correction: flavor reduces mean deviation to 3.6%. Required."
+}
