@@ -7,8 +7,6 @@
 
 ## 📖 Story & Papers
 
-**Read the story first:** [**THE_LONG_PATH_comic.pdf**](THE_LONG_PATH_comic.pdf) - A comic memoir of 6 years → 2 days
-
 **Main papers:**
 - [**COMPLETE_FRAMEWORK_SUMMARY.md**](COMPLETE_FRAMEWORK_SUMMARY.md) - Complete TOE overview
 - [**YANG_MILLS_MASS_GAP_PROOF.md**](YANG_MILLS_MASS_GAP_PROOF.md) - Clay Prize proof
