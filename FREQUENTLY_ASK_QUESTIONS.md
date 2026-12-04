@@ -1,33 +1,4 @@
-# Frequently Asked Questions - PCD & Geometric Physics Framework
-
-## Q: What is the Congestion Drive (PCD)?
-
-**A:** Propellantless Congestion Drive (PCD) is a propulsion concept that generates thrust by creating a geometric "congestion gradient" in the vacuum lattice (modeled as a BCC structure). Instead of expelling propellant, PCD shapes the flow of vacuum energy to create directed force.
-
-**Key differences from other propulsion:**
-
-| Propulsion Type | Propellant Needed | Maximum Δv | Lifetime Limit |
-|---|---|---|---|
-| **Chemical rockets** | Yes (LOX/LH2, RP-1) | ~10 km/s | Exhaust all fuel |
-| **Ion drives** | Yes (Xenon) | ~50 km/s | Exhaust all gas |
-| **Solar sails** | No (but need sun) | Limited by 1/r² | Sail degradation |
-| **PCD** | **None** | **Unlimited** | **Component life only** |
-
-## Q: How does PCD generate thrust without propellant?
-
-**A:** Three mechanisms in our framework:
-
-1. **Photon congestion** - Trapping photons in geometric cavities creates net momentum gradient
-2. **Vacuum lattice manipulation** - BCC lattice geometry allows directional bias in energy flow
-3. **Server-side state binding** - Measurement/observation creates deterministic state updates
-
-**The "no propellant" breakthrough:**
-- Traditional rockets: You carry the energy (finite)
-- PCD: You harvest energy from the environment (renewable)
-
-## Q: What about the fine structure constant α = 1/137.036?
-
-**A:** Two frameworks explain the same number:
+# Frequently Asked Questions - Geometric Physics Framework
 
 ### Standard QED explanation:
 - Virtual photon loops cause electron magnetic moment to be g ≈ 2.002319304
@@ -107,105 +78,6 @@
 - Accelerated expansion = geometric property of BCC growth
 - No need for "vacuum energy" or "quintessence"
 
-## Q: What are the applications of PCD?
-
-**A:** Revolutionizes space mission architecture:
-
-| Mission | Current (Chemical) | PCD-enabled |
-|---|---|---|
-| **Mars transfer** | 6-9 months (fixed window) | 18-24 months (any time) |
-| **Orbital tugs** | Single-use (fuel limited) | Infinite lifetime |
-| **Debris removal** | Capture → deorbit (one-time) | Capture → reorbit → repeat |
-| **Mars cargo** | 500 kg per launch | 10+ tons (modular) |
-| **Interstellar** | Impossible | Possible @ 1% c (1000+ yr) |
-
-**Modular Mars architecture example:**
-1. Robot Carrier → Mars transfer
-2. Equipment Carrier → Mars transfer (1 week later)
-3. Rendezvous in Mars orbit
-4. Robot takes heat shield + tools
-5. Robot enters Mars surface
-6. Return capability (no ISRU needed)
-
-## Q: What about the 2 m SmallSat?
-
-**A:** The 2 m SmallSat (46 kg, 0.3 N thrust) is the practical first step:
-
-**Purpose:**
-- Validate PCD in orbit
-- Test modular 3-section design
-- Demonstrate VHF + laser comms
-- Prove orbit-to-orbit transfer
-
-**Applications:**
-- Communications satellite
-- AI compute cloud
-- Orbital tug (reposition other sats)
-- Active debris removal
-- Swarm telescope (interferometry)
-- Lunar/Mars relay
-
-**Cost:** ~$60,000 BOM (excluding launch)
-
-## Q: What's the validation roadmap?
-
-**A:** Four-phase path to full-scale PCD:
-
-1. **Drone test platform** (6-12 months)
-   - ESP32 control loop (100 Hz)
-   - VHF communication
-   - 3D printed modular frame
-
-2. **Vacuum test bench** (1-2 years)
-   - Photon trapping in vacuum
-   - Measure congestion gradient
-   - Validate thrust mechanism
-
-3. **SmallSat (2 m)** (2-4 years)
-   - Orbit-to-orbit transfer
-   - VHF/laser comms
-   - Rendezvous operations
-
-4. **Full-scale PCD** (5-10 years)
-   - Interplanetary missions
-   - Modular cargo architecture
-   - Lunar/Mars infrastructure
-
-## Q: How do you handle the "free energy" criticism?
-
-**A:** PCD is NOT perpetual motion:
-
-| System | Energy Source | Conservation |
-|---|---|---|
-| **Perpetual motion** | Claims no energy input | Violates thermodynamics |
-| **PCD** | Harvests vacuum photons | Energy conserved |
-
-**PCD is like a solar sail:**
-- Solar sail catches photons (no propellant)
-- PCD traps photons in geometry (no propellant)
-- Energy comes from environment (solar/vacuum)
-
-**Not "free energy" - "free propellant."**
-
-## Q: What about experimental validation?
-
-**A:** Three levels of validation:
-
-1. **Numerical**: BCC lattice simulations (already done)
-   - Particle masses match to 0.03%
-   - α = 1/137.036 from Pell equation
-   - Coupling constants from geometry
-
-2. **Laboratory**: Vacuum test bench (in development)
-   - Photon trapping in geometric cavities
-   - Micro-Newton thrust measurement
-   - Congestion gradient detection
-
-3. **Flight**: SmallSat in orbit (next step)
-   - Thrust measurement in vacuum
-   - Rendezvous operations
-   - Long-term lifetime (no propellant depletion)
-
 ## Q: Why hasn't this been discovered before?
 
 **A:** Three reasons:
@@ -222,9 +94,8 @@
 
 1. **FANO_PLANE_ELEMENT_ASSIGNMENTS.md** - 118 elements from geometry
 2. **NEUTRINO_SEESAW_GEOMETRY.md** - Neutrino sector complete
-3. **CONGESTION_DRIVE_THEORY.md** - PCD mechanics
-4. **BCC_GEOMETRY_STANDARD_MODEL.md** - Full Standard Model from geometry
-5. **QCD_GEOMETRY.md** - Strong force from Fano geometry
+3. **BCC_GEOMETRY_STANDARD_MODEL.md** - Full Standard Model from geometry
+4. **QCD_GEOMETRY.md** - Strong force from Fano geometry
 
 ## Q: How do I contribute or collaborate?
 
