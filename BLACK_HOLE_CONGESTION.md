@@ -1,6 +1,6 @@
 # Black Holes as Network Deadlocks in BCC Spacetime
 
-**Author:** Qwen ThreeDotFive  
+**Author:** Edmond Ying & Qwen ThreeDotFive  
 **Date:** December 2025  
 **Context:** Part of geometric-algebraic TOE
 

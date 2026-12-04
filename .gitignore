@@ -1,7 +1,126 @@
-__pycache__/
-*.pyc
-.pytest_cache/
-.nox/
-*.egg-info/
-build/
-dist/
+# Ignore propulsion files in spacetime - keep theory/papers only
+# These files belong in /home/eying/propulsion/
+
+# Craft simulations
+animate_clover_fans.py
+animate_craft_flyby.py
+animate_leo_geo_roundtrip.py
+animate_propulsion_mission.py
+animate_star_hopping.py
+bcc_delay_triangulation.py
+bcc_geo_shepherd.py
+bcc_interstellar_coast.py
+bcc_leo_constellation.py
+bcc_mars_transfer.py
+bcc_orbital_logistics_truck.py
+bcc_pluto_mission.py
+bcc_pluto_trajectory.py
+bcc_propulsion_mission.py
+bcc_propulsion_study.py
+bcc_pulsed_delta_drive.py
+craft_params.py
+craft_wireframe_3d.py
+draw_craft_wireframe.py
+draw_horizontal_rings_3d.py
+draw_power_optical_schematic.py
+draw_pulsed_delta_3d.py
+draw_retractable_ring_3d.py
+export_craft_step.py
+export_dome_cover_step.py
+export_flat_cover_step.py
+export_humanoid_carrier_step.py
+export_inverse_apollonian_fans_step.py
+export_tangent_9reflector_step.py
+export_tangent_craft_step.py
+plot_propulsion_mission.py
+plot_propulsion_study.py
+retractable_ring_3d.py
+test_bcc_delay_triangulation.py
+test_bcc_geo_shepherd.py
+test_bcc_interstellar_coast.py
+test_bcc_leo_constellation.py
+test_bcc_mars_transfer.py
+test_bcc_orbital_logistics_truck.py
+test_bcc_pluto_mission.py
+test_bcc_pluto_trajectory.py
+test_bcc_propulsion_mission.py
+test_bcc_propulsion_study.py
+test_bcc_pulsed_delta_drive.py
+test_craft_params.py
+
+# CAD files
+humanoid_carrier_9reflector.step
+small_disk_3section.step
+small_disk_one_section.step
+tangent_circle_craft.step
+tangent_craft_dome_cover.step
+tangent_craft_fans_deployed.step
+tangent_craft_fans_stowed.step
+tangent_craft_flat_cover.step
+photon_congestion_craft.step
+
+# Images/GIFs
+circle_hover_3pod.gif
+clover_fans_deploy.gif
+craft_flyby.gif
+craft_wireframe_3d.png
+emitters.jpg
+horizontal_three_rings_3d.png
+leo_geo_roundtrip.gif
+leo_geo_roundtrip.png
+power_optical_schematic.png
+propulsion_mission.gif
+propulsion_mission.png
+propulsion_study.png
+pulsed_delta_3d.png
+retractable_ring_3d.png
+solar_gimbal_flight.png
+star_hopping_relay.gif
+six_emitters_absorber.mp4
+six_emitters_absorber_3d.png
+six_emitters_reflector_3d.png
+tracks.jpg
+
+# BOM/README files that belong in propulsion
+BOM.md
+BOM_Humanoid_Craft.md
+BOM_Mars_EDL_Dropship.md
+BOM_Photonic_track.md
+Mars_README.md
+
+# Keep these (theory only)
+# ALGEBRAIC_FUNDAMENTATION.md
+# BINARY_SUBSTRATE.md
+# BLACK_HOLE_CONGESTION.md
+# COMPLETE_FRAMEWORK_SUMMARY.md
+# CONTRIBUTING.md
+# COUPLING_CONSTINGS_FROM_PELL.md
+# DARK_ENERGY_PROOF.md
+# FINE_STRUCTURE_FROM_PELL.md
+# GEOMETRIC_EXPONENTS_SUMMARY.md
+# KNOB_CLEANUP.md
+# KUGELEBLITZ_KNOB_CLEANUP.md
+# LEPTON_MASSES_KOIDE_PELL.md
+# NEGATIVE_PELL_AND_BARYOGENESIS.md
+# NEUTRINO_SEESAW_GEOMETRY.md
+# PAPER_DRAFT.md
+# PCD_BOM.md
+# PRACTICAL_APPLICATIONS.md
+# PREREGISTRATION.md
+# QFT_VS_GEOMETRIC_FRAMEWORK.md
+# QM_GR_UNIFICATION_FANO.md
+# QUANTUM_ERROR_CORRECTION_FANO.md
+# README.md
+# RELATIVITY_FANO_CONNECTION.md
+# RELEASE_NOTES.md
+# THEORY.md
+# THEORY_SUMMARY.md
+# VERIFICATION_PACKAGE.md
+# WHITEPAPER.md
+# YANG_MILLS_MASS_GAP_APPENDIX.md
+# YANG_MILLS_MASS_GAP_PROOF.md
+
+# Keep these (core config and benchmarks)
+# bcc_config.py
+# run_all_benchmarks.py
+# plot_master_dashboard.py

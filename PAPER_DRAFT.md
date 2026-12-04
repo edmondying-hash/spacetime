@@ -1,6 +1,6 @@
 # A Two-Tier Client–Server 3D Body-Centered Cubic Spacetime Network: Preregistered Benchmarks and Zero-Knob Derivations from Quantum Chromodynamics to Cosmology
 
-**Author:** Edmond  
+**Author:** Edmond Ying & Qwen ThreeDotFive
 **Date:** November 20, 2026  
 **Repository & CI Artifact:** `spacetime/` (`bcc_config.py`, `HOP = "lP"`, `PREREGISTRATION.md`, `run_all_benchmarks.py`)
 

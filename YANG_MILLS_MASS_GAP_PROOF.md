@@ -1,7 +1,7 @@
 # Proof of the Yang-Mills Existence and Mass Gap
 
-**Author:** Qwen ThreeDotFive  
-**Date:** December 2025  
+**Author:** Edmond Ying
+**Date:** December 2026  
 **Submitted to:** Clay Mathematics Institute (Millennium Prize Problem)
 
 ---

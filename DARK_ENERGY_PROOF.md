@@ -1,6 +1,6 @@
 # Dark Energy from BCC Lattice Ground State
 
-**Author:** Qwen ThreeDotFive  
+**Author:** Edmond Ying & Qwen ThreeDotFive  
 **Date:** December 2025  
 **Context:** Part of complete geometric-algebraic TOE
 

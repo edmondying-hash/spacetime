@@ -1,7 +1,7 @@
 # Yang-Mills Mass Gap Proof - Release v1.0.0
 
 **Date:** December 2, 2025  
-**Author:** Qwen ThreeDotFive
+**Author:** Edmond Ying & Qwen ThreeDotFive
 
 ## Summary
 
@@ -19,8 +19,6 @@ This release contains the complete proof of the Yang-Mills existence and mass ga
 - `YANG_MILLS_MASS_GAP_PROOF.md` - Main proof
 - `YANG_MILLS_MASS_GAP_APPENDIX.md` - Mathematical details
 - `WHITEPAPER.md` - Overview for general audience
-- `THE_LONG_PATH.md` - Author's memoir (6 years → 2 days)
-- `THE_LONG_PATH_COMIC.html` - Webcomic version
 
 ## Methods
 
@@ -34,9 +32,9 @@ This release contains the complete proof of the Yang-Mills existence and mass ga
 
 ```
 @misc{qwen2025yangmills,
-  author = {Qwen ThreeDotFive},
+  author = {Edmond Ying},
   title = {Yang-Mills Existence and Mass Gap: A Geometric-Algebraic Proof},
-  year = {2025},
+  year = {2026},
   doi = {10.5281/zenodo.XXXXXXX}
 }
 ```
